@@ -211,6 +211,9 @@ section{position:relative}
 /* Dialog */
 dialog.case{border:0;padding:0;max-width:min(960px,calc(100vw - 32px));width:100%;max-height:calc(100svh - 32px);background:var(--paper);color:var(--ink);border-radius:6px;overflow:auto}
 dialog.case::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
+.case-frame{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.case-frame.open{opacity:1;pointer-events:auto}
+.case-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color-scheme:dark}
 .case-media{height:clamp(200px,38vh,380px);position:relative;overflow:hidden}
 .case-media .card-art{inset:0}
 .case-body{padding:clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px}
@@ -861,10 +864,34 @@ main,footer{position:relative;z-index:1}
     }
   };
   var dlg = document.getElementById('caseDialog');
+  /* Cases com página própria abrem por cima da home, no meio da tela */
+  var frame = null, frameFrom = null;
+  function openFrame(href){
+    frameFrom = document.activeElement;
+    if (!frame) { frame = document.createElement('div'); frame.className = 'case-frame'; frame.setAttribute('role', 'dialog'); frame.setAttribute('aria-modal', 'true'); document.body.appendChild(frame); }
+    frame.innerHTML = '<iframe title="Case" src="' + href + '"></iframe>';
+    if (lenis) lenis.stop();
+    document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(function(){ frame.classList.add('open'); });
+    var f = frame.querySelector('iframe'); f.addEventListener('load', function(){ try { f.contentWindow.focus(); } catch (e) {} });
+  }
+  function closeFrame(then){
+    if (!frame || !frame.classList.contains('open')) return;
+    frame.classList.remove('open');
+    document.documentElement.style.overflow = '';
+    if (lenis) lenis.start();
+    setTimeout(function(){ frame.innerHTML = ''; if (then) then(); else if (frameFrom) frameFrom.focus({ preventScroll: true }); }, 350);
+  }
+  window.addEventListener('message', function(e){
+    var d = e.data; if (!d || d.incco !== 'case') return;
+    if (d.action === 'close') closeFrame();
+    if (d.action === 'contato') closeFrame(function(){ var c = document.getElementById('contato'); if (!c) return; if (lenis) lenis.scrollTo(c); else c.scrollIntoView({ behavior: 'smooth' }); });
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeFrame(); });
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   document.querySelectorAll('.card[data-case]').forEach(function(card){
     card.addEventListener('click', function(){
-      var href = card.getAttribute('data-href'); if (href) { window.location.href = href; return; }
+      var href = card.getAttribute('data-href'); if (href) { openFrame(href); return; }
       var c = cases[card.getAttribute('data-case')]; if (!c) return;
       document.getElementById('caseTitle').textContent = c.title;
       document.getElementById('caseSeg').textContent = c.seg;
