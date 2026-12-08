@@ -90,6 +90,18 @@ a{color:inherit}
 /* Título por letra */
 .ch{display:inline-block;will-change:transform}
 .line-mask{display:block;overflow:hidden;padding-bottom:.04em}
+/* Momento "spettacolo": palavra gigante que amplia e troca de cor */
+.boom{position:relative;height:100svh;overflow:hidden;display:grid;place-items:center;background:var(--ln-pink);color:var(--ln-cream-2)}
+.boom-word{font-family:var(--f-serif);font-style:italic;font-size:clamp(4rem,17vw,19rem);line-height:.9;text-align:center;white-space:nowrap}
+.boom-word small{display:block;font-family:var(--f-display);font-style:normal;font-weight:900;text-transform:uppercase;font-size:.22em;letter-spacing:.12em;margin-top:.15em}
+.boom-word .bc{display:inline-block}
+.boom-dot{position:absolute;border-radius:50%;pointer-events:none}
+/* Blocos ampliando sobre o fundo que troca de cor */
+.slides{gap:clamp(10px,2vw,28px);padding:clamp(10px,2vw,28px) 0}
+.sl{will-change:transform;transform-origin:50% 50%}
+/* Cursor colorido */
+.cur{position:fixed;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--ln-pink);pointer-events:none;z-index:40;mix-blend-mode:normal;display:none}
+@media (pointer:fine){.cur{display:block}}
 /* Fecho */
 .outro{display:grid;gap:28px;padding-top:clamp(64px,10vw,140px);padding-bottom:clamp(48px,8vw,100px)}
 .outro h2{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,8vw,7.5rem);line-height:.9;margin:0}
@@ -105,6 +117,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 <body>
 
 <div class="prog" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div>
 <div class="count" aria-hidden="true"><span class="cn">01</span> / 14</div>
 <header class="nav wrap">
   <a class="brand" href="index.html" aria-label="Inc&amp;Co, voltar ao início"><svg class="brand-logo" viewBox="1315.37 830.95 472.10 105.16" role="img" aria-label="Inc&amp;Co"><g fill="currentColor"><path d="M 1315.36 832.98 L 1337.67 832.98 L 1337.67 934.37 L 1315.36 934.37 Z M 1315.36 832.98"/><path d="M 1345.70 856.73 L 1367.72 856.73 L 1367.72 867.74 C 1372.79 861.22 1379.31 855.28 1390.46 855.28 C 1407.12 855.28 1416.82 866.29 1416.82 884.11 L 1416.82 934.37 L 1394.81 934.37 L 1394.81 891.06 C 1394.81 880.63 1389.88 875.27 1381.48 875.27 C 1373.08 875.27 1367.72 880.63 1367.72 891.06 L 1367.72 934.37 L 1345.70 934.37 Z M 1345.70 856.73"/><path d="M 1423.49 895.99 L 1423.49 895.70 C 1423.49 873.53 1440.43 855.28 1464.19 855.28 C 1478.82 855.28 1487.94 860.21 1495.19 868.32 L 1481.71 882.81 C 1476.79 877.59 1471.87 874.26 1464.04 874.26 C 1453.03 874.26 1445.21 883.96 1445.21 895.41 L 1445.21 895.70 C 1445.21 907.57 1452.89 917.14 1464.91 917.14 C 1472.30 917.14 1477.37 913.95 1482.73 908.88 L 1495.62 921.91 C 1488.09 930.17 1479.40 936.11 1463.90 936.11 C 1440.58 936.11 1423.49 918.15 1423.49 895.99"/><path class="lamp" d="M 1561.89 854.71 L 1561.89 854.41 C 1561.89 846.30 1555.81 840.37 1547.55 840.37 C 1538.43 840.37 1532.20 846.74 1532.20 855 L 1532.20 855.28 C 1532.20 861.22 1534.66 865.71 1542.34 873.97 C 1555.23 869.62 1561.89 863.40 1561.89 854.71 M 1564.94 912.64 L 1537.85 884.69 C 1524.38 889.61 1518.44 897.87 1518.44 906.42 L 1518.44 906.71 C 1518.44 917.57 1527.13 925.83 1539.59 925.83 C 1549.15 925.83 1557.55 920.75 1564.94 912.64 M 1571.89 919.74 C 1562.62 929.74 1551.90 935.53 1538.72 935.53 C 1520.47 935.53 1506.85 924.08 1506.85 907.14 L 1506.85 906.85 C 1506.85 893.38 1515.83 883.67 1531.33 877.59 C 1524.38 869.48 1521.19 863.25 1521.19 855.28 L 1521.19 855 C 1521.19 841.67 1531.91 830.95 1547.99 830.95 C 1562.18 830.95 1572.61 841.23 1572.61 853.83 L 1572.61 854.12 C 1572.61 867.02 1563.49 875.27 1548.71 880.49 L 1571.89 904.10 C 1576.38 897.58 1580.44 889.90 1584.06 881.50 L 1593.47 885.85 C 1588.98 895.41 1584.35 904.10 1578.84 911.34 L 1596.51 929.44 L 1587.82 936.11 Z M 1571.89 919.74"/><path d="M 1608.28 883.96 L 1608.28 883.67 C 1608.28 854.85 1630.01 831.24 1661.15 831.24 C 1680.27 831.24 1691.71 837.61 1701.13 846.88 L 1686.94 863.25 C 1679.12 856.15 1671.15 851.81 1661.01 851.81 C 1643.92 851.81 1631.60 866.00 1631.60 883.39 L 1631.60 883.67 C 1631.60 901.06 1643.63 915.54 1661.01 915.54 C 1672.60 915.54 1679.69 910.91 1687.66 903.66 L 1701.85 918.00 C 1691.42 929.16 1679.84 936.11 1660.28 936.11 C 1630.44 936.11 1608.28 913.08 1608.28 883.96"/><path d="M 1765.73 895.99 L 1765.73 895.70 C 1765.73 884.25 1757.48 874.26 1745.31 874.26 C 1732.71 874.26 1725.18 883.96 1725.18 895.41 L 1725.18 895.70 C 1725.18 907.14 1733.43 917.14 1745.60 917.14 C 1758.20 917.14 1765.73 907.43 1765.73 895.99 M 1703.45 895.99 L 1703.45 895.70 C 1703.45 873.39 1721.41 855.28 1745.60 855.28 C 1769.65 855.28 1787.46 873.10 1787.46 895.41 L 1787.46 895.70 C 1787.46 918.00 1769.50 936.11 1745.31 936.11 C 1721.27 936.11 1703.45 918.29 1703.45 895.99"/></g></svg></a>
@@ -135,6 +148,10 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       <div><h2>O resultado</h2><p>Aumento do ticket médio, recorrência de clientes e consolidação do plano de expansão com franquias e novas unidades.</p></div>
     </div>
     <div class="facts"><span>Identidade visual</span><span>Embalagens</span><span>Linha de produtos</span><span>Quiosques</span><span>Motion &amp; vídeo</span><span>Ativações</span></div>
+  </section>
+
+  <section class="boom" aria-label="Spettacolo di gelato">
+    <div class="boom-word"><span class="bw">Spettacolo</span><small>di gelato</small></div>
   </section>
 
   <section class="band" aria-label="Vídeo La Nota">
@@ -260,20 +277,71 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   gsap.fromTo('.band video', { scale: 1.25 }, { scale: 1, ease: 'none',
     scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
 
-  // telas: abrem com recorte (alternando o lado) e têm parallax
+  var PAL = ['#D2418E', '#FEBE2A', '#00BEDF', '#170180', '#F7EFDC'];
   var mobile = innerWidth < 761;
+
+  // telas: nascem pequenas e arredondadas, ampliam até a tela cheia e encolhem saindo
   slides.forEach(function(f, k){
     var inner = f.querySelector('.sl-in');
-    var side = k % 3;
-    var from = mobile ? 'inset(6% 4% 6% 4% round 16px)'
-      : side === 0 ? 'inset(10% 10% 10% 10% round 28px)'
-      : side === 1 ? 'inset(0% 0% 0% 100% round 0px)'
-      : 'inset(100% 0% 0% 0% round 0px)';
-    gsap.fromTo(f, { clipPath: from }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'power2.out',
-      scrollTrigger: { trigger: f, start: 'top 98%', end: 'top 35%', scrub: .6 } });
-    gsap.fromTo(inner, { yPercent: -7, scale: 1.16 }, { yPercent: 7, scale: 1.1, ease: 'none',
+    var s0 = mobile ? .82 : .56, s2 = mobile ? .9 : .78;
+    var tl = gsap.timeline({ scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: .5 } });
+    tl.fromTo(f, { scale: s0, rotate: k % 2 ? 3 : -3, borderRadius: 60 }, { scale: 1, rotate: 0, borderRadius: 0, ease: 'power2.out', duration: .5 })
+      .to(f, { scale: s2, rotate: k % 2 ? -2 : 2, borderRadius: 40, ease: 'power2.in', duration: .5 });
+    gsap.fromTo(inner, { scale: 1.45, yPercent: -5 }, { scale: 1.18, yPercent: 5, ease: 'none',
       scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
+    // fundo da página troca de cor a cada tela
+    var col = PAL[k % 4];
+    ScrollTrigger.create({ trigger: f, start: 'top 60%', end: 'bottom 60%',
+      onToggle: function(s){ if (s.isActive) gsap.to(document.body, { backgroundColor: col, duration: .7, ease: 'power2.out', overwrite: 'auto' }); } });
   });
+  // volta ao preto na abertura e no fecho
+  ScrollTrigger.create({ trigger: '.slides', start: 'top 60%', end: 'bottom 60%',
+    onLeave: function(){ gsap.to(document.body, { backgroundColor: '#000', duration: .7 }); },
+    onLeaveBack: function(){ gsap.to(document.body, { backgroundColor: '#000', duration: .7 }); } });
+
+  // momento spettacolo: letras pulam com cores, a palavra amplia e o fundo troca
+  var bw = document.querySelector('.bw');
+  bw.innerHTML = bw.textContent.split('').map(function(c){ return '<span class="bc">' + c + '</span>'; }).join('');
+  var boom = document.querySelector('.boom');
+  for (var d = 0; d < 14; d++) {
+    var dot = document.createElement('span'); dot.className = 'boom-dot';
+    var sz = 20 + Math.random() * 110;
+    dot.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;left:' + (Math.random() * 100) + '%;top:' + (Math.random() * 100) + '%;background:' + PAL[d % PAL.length];
+    boom.appendChild(dot);
+  }
+  var btl = gsap.timeline({ scrollTrigger: { trigger: boom, start: 'top top', end: mobile ? '+=160%' : '+=260%', scrub: .6, pin: true } });
+  btl.from('.boom .bc', { yPercent: 120, scale: .2, rotate: function(i){ return i % 2 ? 25 : -25; }, opacity: 0, stagger: .04, duration: .5, ease: 'back.out(2)' })
+     .from('.boom small', { opacity: 0, y: 30, duration: .3 }, '<.3')
+     .from('.boom-dot', { scale: 0, stagger: .02, duration: .4, ease: 'back.out(3)' }, 0)
+     .to(boom, { backgroundColor: '#FEBE2A', color: '#170180', duration: .4 }, '+=.1')
+     .to('.boom-dot', { x: function(){ return gsap.utils.random(-300, 300); }, y: function(){ return gsap.utils.random(-300, 300); }, scale: function(){ return gsap.utils.random(.5, 2.5); }, duration: .8 }, '<')
+     .to(boom, { backgroundColor: '#00BEDF', color: '#FCF8EC', duration: .4 })
+     .to('.boom-word', { scale: mobile ? 14 : 22, duration: 1.2, ease: 'power3.in' }, '<')
+     .to(boom, { backgroundColor: '#170180', duration: .4 }, '-=.5')
+     .to('.boom-dot', { scale: 0, duration: .4 }, '<')
+     .to('.boom-word', { opacity: 0, duration: .25 }, '-=.25');
+
+  // letras da abertura ficam trocando de cor
+  tl.add(function(){
+    gsap.to('.intro .ch', { keyframes: { color: ['#D2418E', '#FEBE2A', '#00BEDF', '#FFFFFF'] }, duration: 3.2, ease: 'none', repeat: -1, stagger: { each: .18, repeat: -1 } });
+    gsap.to('.dot-f', { scale: 1.25, duration: .9, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: .2 });
+  });
+
+  // cursor que troca de cor e cresce nas imagens
+  var cur = document.querySelector('.cur');
+  if (matchMedia('(pointer:fine)').matches) {
+    var cx = gsap.quickTo(cur, 'x', { duration: .35, ease: 'power3' }), cy = gsap.quickTo(cur, 'y', { duration: .35, ease: 'power3' });
+    window.addEventListener('pointermove', function(e){ cx(e.clientX); cy(e.clientY); });
+    gsap.to(cur, { keyframes: { backgroundColor: PAL }, duration: 4, repeat: -1, ease: 'none' });
+    document.querySelectorAll('.sl, .band, a, .boom').forEach(function(el){
+      el.addEventListener('pointerenter', function(){ gsap.to(cur, { scale: el.tagName === 'A' ? 2.2 : 3.4, duration: .4, ease: 'back.out(3)' }); });
+      el.addEventListener('pointerleave', function(){ gsap.to(cur, { scale: 1, duration: .3 }); });
+    });
+  }
+
+  // faixas trocam de cor de fundo
+  gsap.to('.mq-pink', { keyframes: { backgroundColor: ['#D2418E', '#00BEDF', '#170180', '#D2418E'] }, duration: 6, repeat: -1, ease: 'none' });
+  gsap.to('.mq-yellow', { keyframes: { backgroundColor: ['#FEBE2A', '#D2418E', '#00BEDF', '#FEBE2A'] }, duration: 6, repeat: -1, ease: 'none' });
 
   // bolinhas da tela 3 entram pulando
   gsap.from('.sl-grid .fd', { scale: 0, y: 60, duration: 1.2, stagger: .09, ease: 'back.out(2.2)',
