@@ -25,7 +25,7 @@
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
 body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:16px;line-height:1.5;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -41,8 +41,20 @@ a{color:inherit}
 .pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border:1px solid rgba(255,255,255,.7);border-radius:999px;font-size:14px;text-decoration:none;color:#fff;transition:background .3s,color .3s}
 .pill:hover{background:#fff;color:#000}
 
+/* Capa */
+.cover{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#FEBE2A;color:#170180;display:grid;place-items:center;transition:background-color .9s var(--ease),color .9s var(--ease)}
+.cover-logo{position:relative;z-index:2;width:min(68vw,44svh);aspect-ratio:1150/1367;transform-origin:50% 50%}
+.cover-logo i{position:absolute;inset:0;background:#D2418E;transition:background-color .9s var(--ease);-webkit-mask:url("assets/cases/lanota/logo-v-tight.png") center/contain no-repeat;mask:url("assets/cases/lanota/logo-v-tight.png") center/contain no-repeat}
+.cover-meta{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:clamp(18px,3vw,36px);font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:clamp(11px,1vw,14px);letter-spacing:.12em}
+.cover-meta .serif{font-family:var(--f-serif);font-weight:400;font-style:italic;text-transform:none;letter-spacing:0;font-size:clamp(1.4rem,2.6vw,2.4rem);line-height:1}
+.cover-top{position:absolute;left:0;right:0;top:clamp(76px,9vw,110px);display:flex;justify-content:space-between;font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:clamp(11px,1vw,14px);letter-spacing:.12em}
+.cover-scroll{display:inline-flex;align-items:center;gap:10px}
+.cover-scroll b{display:inline-block;width:1px;height:38px;background:currentColor;transform-origin:top;animation:scrl 1.6s ease-in-out infinite}
+@keyframes scrl{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.cdot{position:absolute;border-radius:50%;pointer-events:none}
+@media (max-width:760px){.cover-meta{flex-direction:column;align-items:flex-start}.cover-meta .cover-scroll{display:none}}
 /* Abertura */
-.intro{min-height:100svh;display:grid;align-content:end;gap:clamp(28px,5vw,64px);padding-top:120px;padding-bottom:clamp(40px,6vw,80px);position:relative;overflow:hidden}
+.intro{display:grid;align-content:end;gap:clamp(28px,5vw,64px);padding-top:clamp(80px,12vw,160px);padding-bottom:clamp(40px,6vw,80px);position:relative;overflow:hidden}
 .intro-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .intro h1{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(4.2rem,15vw,15rem);line-height:.84;letter-spacing:-.01em;margin:10px 0 0}
 .intro .tag{font-family:var(--f-serif);font-size:clamp(1.6rem,3.4vw,3.2rem);line-height:1;color:var(--ln-yellow);margin:0}
@@ -54,7 +66,7 @@ a{color:inherit}
 .dots{position:absolute;inset:0;pointer-events:none;z-index:-1}
 .dot-f{position:absolute;border-radius:50%;opacity:.9;animation:float 14s ease-in-out infinite alternate}
 @keyframes float{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(18px,-26px,0)}100%{transform:translate3d(-14px,14px,0)}}
-@media (max-width:760px){.intro-grid{grid-template-columns:1fr}.dots{display:none}}
+@media (max-width:760px){.intro-grid{grid-template-columns:1fr}.dots{opacity:.35}}
 
 /* Sequência de telas 16:9 */
 .slides{display:grid;gap:0}
@@ -68,14 +80,20 @@ a{color:inherit}
 .sl video{position:absolute;top:0;bottom:0;height:100%;object-fit:cover}
 
 /* Tela 3: grade de logos com os elementos flutuando na paleta */
-.sl-grid{background:var(--ln-cream-2)}
-.sl-grid img.base{position:absolute;top:0;left:0;height:auto;aspect-ratio:2400/864;object-fit:cover}
-.sl-grid .float-zone{position:absolute;left:0;right:0;top:64%;bottom:0}
-.sl-grid .fd{position:absolute;width:clamp(28px,5.2vw,100px);aspect-ratio:1;border-radius:50%;animation:drift 9s ease-in-out infinite alternate}
 @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(2vw,-1.6vw,0) scale(1.06)}100%{transform:translate3d(-1.4vw,1vw,0) scale(.96)}}
 
 .band{margin:0;aspect-ratio:1920/720;overflow:hidden;background:#9aab3a}
 .band video{width:100%;height:100%;object-fit:cover;display:block}
+/* Tela 3 em carrossel */
+.sl-carr{background:var(--ln-cream-2)}
+.carr{position:absolute;left:0;right:0;top:0;height:64%;display:grid;grid-template-rows:1fr 1fr}
+.carr-row{overflow:hidden;position:relative}
+.carr-track{height:100%;display:flex}
+.tl{flex:0 0 auto;height:100%;aspect-ratio:666/720;position:relative;background:var(--b);transition:background-color .8s var(--ease)}
+.tl i{position:absolute;inset:0;background:var(--f);transition:background-color .8s var(--ease);-webkit-mask:url("assets/cases/lanota/logo-h.png") center/100% 100% no-repeat;mask:url("assets/cases/lanota/logo-h.png") center/100% 100% no-repeat}
+.tl.v i{-webkit-mask-image:url("assets/cases/lanota/logo-v.png");mask-image:url("assets/cases/lanota/logo-v.png")}
+.sl-carr .float-zone{position:absolute;left:0;right:0;top:64%;bottom:0}
+.sl-carr .fd{position:absolute;width:clamp(28px,5.2vw,100px);aspect-ratio:1;border-radius:50%;animation:drift 9s ease-in-out infinite alternate}
 /* Faixas com texto correndo */
 .mq{overflow:hidden;white-space:nowrap;padding:clamp(14px,2vw,26px) 0;font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(2rem,6vw,5.6rem);line-height:1}
 .mq-track{display:inline-flex;will-change:transform}
@@ -97,7 +115,7 @@ a{color:inherit}
 .boom-word .bc{display:inline-block}
 .boom-dot{position:absolute;border-radius:50%;pointer-events:none}
 /* Blocos ampliando sobre o fundo que troca de cor */
-.slides{gap:clamp(10px,2vw,28px);padding:clamp(10px,2vw,28px) 0}
+.slides{gap:clamp(10px,2vw,28px);padding:clamp(10px,2vw,28px) 0;overflow-x:clip}
 .sl{will-change:transform;transform-origin:50% 50%}
 /* Cursor colorido */
 .cur{position:fixed;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--ln-pink);pointer-events:none;z-index:40;mix-blend-mode:normal;display:none}
@@ -111,7 +129,6 @@ a{color:inherit}
 .next{font-family:var(--f-display);font-weight:800;text-transform:uppercase;text-decoration:none;font-size:clamp(1.2rem,2.4vw,2rem)}
 .next span{display:block;font-family:var(--f-body);font-weight:400;text-transform:none;font-size:13px;color:var(--mute)}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;padding-bottom:28px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
-@media (prefers-reduced-motion:reduce){.sl.motion img.base,.dot-f,.sl-grid .fd{animation:none}}
 </style>
 </head>
 <body>
@@ -128,6 +145,16 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 </header>
 
 <main>
+  <section class="cover" aria-label="La Nota, capa do case">
+    <div class="cover-top wrap"><span>Case 01</span><span>Franquia</span></div>
+    <div class="cover-logo" role="img" aria-label="Logotipo La Nota"><i></i></div>
+    <div class="cover-meta wrap">
+      <span class="serif">Spettacolo di gelato.</span>
+      <span class="cover-scroll">Role <b></b></span>
+      <span>Branding · Varejo · Expansão</span>
+    </div>
+  </section>
+
   <section class="intro wrap" aria-labelledby="t">
     <div class="dots" aria-hidden="true">
       <span class="dot-f" style="width:9vw;max-width:130px;aspect-ratio:1;background:var(--ln-pink);right:8%;top:18%"></span>
@@ -166,8 +193,12 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     <figure class="sl"><img class="base" src="assets/cases/lanota/s01-1200.jpg" srcset="assets/cases/lanota/s01-1200.jpg 1200w, assets/cases/lanota/s01-2400.jpg 2400w" sizes="100vw" alt="Três copos de gelato La Nota empilhados, em rosa, azul e amarelo" loading="eager"></figure>
     <!-- 2 · motion vídeo 1 -->
     <figure class="sl motion" data-video="motion-video-1"><img class="base" src="assets/cases/lanota/s02-1200.jpg" srcset="assets/cases/lanota/s02-1200.jpg 1200w, assets/cases/lanota/s02-2400.jpg 2400w" sizes="100vw" alt="Logotipo La Nota sobre ilustração da Torre de Pisa e mão segurando casquinha com o logo" loading="lazy"></figure>
-    <!-- 3 · motion vídeo 2 + elementos flutuando -->
-    <figure class="sl sl-grid motion" data-video="motion-video-2"><img class="base" src="assets/cases/lanota/s03-1200.jpg" srcset="assets/cases/lanota/s03-1200.jpg 1200w, assets/cases/lanota/s03-2400.jpg 2400w" sizes="100vw" alt="Grade com as versões de cor do logotipo La Nota" loading="lazy">
+    <!-- 3 · motion vídeo 2: carrossel de logos trocando de cor + elementos flutuando -->
+    <figure class="sl sl-carr" aria-label="Versões de cor do logotipo La Nota em carrossel">
+      <div class="carr">
+        <div class="carr-row"><div class="mq-track carr-track" data-dir="1"><div class="tl h" style="--b:#FEBE2A;--f:#170180"><i></i></div><div class="tl h" style="--b:#00BEDF;--f:#FFFFFF"><i></i></div><div class="tl h" style="--b:#D2418E;--f:#FEBE2A"><i></i></div><div class="tl h" style="--b:#170180;--f:#D2418E"><i></i></div><div class="tl h" style="--b:#00BEDF;--f:#170180"><i></i></div><div class="tl h" style="--b:#FEBE2A;--f:#D2418E"><i></i></div></div></div>
+        <div class="carr-row"><div class="mq-track carr-track" data-dir="-1"><div class="tl v" style="--b:#170180;--f:#FEBE2A"><i></i></div><div class="tl v" style="--b:#D2418E;--f:#FFFFFF"><i></i></div><div class="tl v" style="--b:#00BEDF;--f:#D2418E"><i></i></div><div class="tl v" style="--b:#FEBE2A;--f:#FFFFFF"><i></i></div><div class="tl v" style="--b:#D2418E;--f:#00BEDF"><i></i></div><div class="tl v" style="--b:#170180;--f:#FFFFFF"><i></i></div></div></div>
+      </div>
       <div class="float-zone" aria-hidden="true">
         <span class="fd" style="left:28%;top:28%;background:var(--ln-navy)"></span>
         <span class="fd" style="left:39%;top:48%;background:var(--ln-cyan);animation-delay:-2s"></span>
@@ -234,8 +265,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     var s = t.innerHTML; t.innerHTML = s + s + s + s;
   });
 
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!window.gsap || !window.ScrollTrigger || reduce) return;
+  if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
 
   // rolagem suave
@@ -252,12 +282,12 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   h1.innerHTML = '<span class="line-mask">' + txt.split('').map(function(c){
     return c === ' ' ? '<span class="ch">&nbsp;</span>' : '<span class="ch">' + c + '</span>';
   }).join('') + '</span>';
-  var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  var tl = gsap.timeline({ defaults: { ease: 'expo.out' }, scrollTrigger: { trigger: '.intro', start: 'top 80%' } });
   tl.from('.intro .ch', { yPercent: 115, rotate: 8, duration: 1.3, stagger: .05 })
     .from('.intro .small', { y: 16, opacity: 0, duration: .9 }, .1)
     .from('.intro .tag', { y: 30, opacity: 0, duration: 1.1 }, .45)
-    .from('.intro-grid > div', { y: 40, opacity: 0, duration: 1.1, stagger: .12 }, .6)
-    .from('.facts span', { y: 14, opacity: 0, duration: .7, stagger: .05 }, .9)
+    .from('.intro-grid > div', { x: function(i){ return i % 2 ? 120 : -120; }, opacity: 0, duration: 1.2, stagger: .12 }, .5)
+    .from('.facts span', { x: 60, opacity: 0, duration: .8, stagger: .05 }, .8)
     .from('.dot-f', { scale: 0, duration: 1.4, stagger: .1, ease: 'elastic.out(1,.5)' }, .5);
 
   // bolinhas seguem o mouse, cada uma numa profundidade
@@ -285,10 +315,15 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     var inner = f.querySelector('.sl-in');
     var s0 = mobile ? .82 : .56, s2 = mobile ? .9 : .78;
     var tl = gsap.timeline({ scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: .5 } });
-    tl.fromTo(f, { scale: s0, rotate: k % 2 ? 3 : -3, borderRadius: 60 }, { scale: 1, rotate: 0, borderRadius: 0, ease: 'power2.out', duration: .5 })
-      .to(f, { scale: s2, rotate: k % 2 ? -2 : 2, borderRadius: 40, ease: 'power2.in', duration: .5 });
-    gsap.fromTo(inner, { scale: 1.45, yPercent: -5 }, { scale: 1.18, yPercent: 5, ease: 'none',
-      scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
+    var side = k % 2 ? 1 : -1, xin = mobile ? 55 : 60;
+    tl.fromTo(f, { xPercent: side * xin, scale: s0, rotate: side * -6, borderRadius: 60 }, { xPercent: 0, scale: 1, rotate: 0, borderRadius: 0, ease: 'power2.out', duration: .5 })
+      .to(f, { xPercent: side * -18, scale: s2, rotate: side * 3, borderRadius: 40, ease: 'power2.in', duration: .5 });
+    var car = f.classList.contains('sl-carr');
+    var iv0 = car ? { scale: 1.12, yPercent: -3, xPercent: 0 } : { scale: 1.45, yPercent: -5, xPercent: side * -8 };
+    var iv1 = car ? { scale: 1, yPercent: 3, xPercent: 0 } : { scale: 1.18, yPercent: 5, xPercent: 0 };
+    iv1.ease = 'none';
+    iv1.scrollTrigger = { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true };
+    gsap.fromTo(inner, iv0, iv1);
     // fundo da página troca de cor a cada tela
     var col = PAL[k % 4];
     ScrollTrigger.create({ trigger: f, start: 'top 60%', end: 'bottom 60%',
@@ -298,6 +333,44 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   ScrollTrigger.create({ trigger: '.slides', start: 'top 60%', end: 'bottom 60%',
     onLeave: function(){ gsap.to(document.body, { backgroundColor: '#000', duration: .7 }); },
     onLeaveBack: function(){ gsap.to(document.body, { backgroundColor: '#000', duration: .7 }); } });
+
+  // capa: fundo e logo trocam de cor, logo entra girando e amplia ao rolar
+  var cover = document.querySelector('.cover'), cLogo = document.querySelector('.cover-logo'), cI = cLogo.querySelector('i');
+  var CC = [['#FEBE2A','#D2418E'],['#D2418E','#FCF8EC'],['#00BEDF','#170180'],['#170180','#FEBE2A'],['#FCF8EC','#D2418E'],['#D2418E','#00BEDF'],['#00BEDF','#FCF8EC'],['#170180','#D2418E']];
+  var cText = { '#FEBE2A':'#170180', '#D2418E':'#FCF8EC', '#00BEDF':'#170180', '#170180':'#FCF8EC', '#FCF8EC':'#170180' };
+  for (var q = 0; q < (mobile ? 9 : 16); q++) {
+    var cd = document.createElement('span'); cd.className = 'cdot';
+    var cs = (mobile ? 14 : 18) + Math.random() * (mobile ? 50 : 90);
+    cd.style.cssText = 'width:' + cs + 'px;height:' + cs + 'px;left:' + (q % 2 ? 66 + Math.random() * 30 : Math.random() * 28) + '%;top:' + (8 + Math.random() * 80) + '%;background:' + PAL[q % 4];
+    cover.appendChild(cd);
+  }
+  var cdots = cover.querySelectorAll('.cdot');
+  var ci = 0;
+  function coverColor(){
+    var c = CC[ci % CC.length]; ci++;
+    cover.style.backgroundColor = c[0]; cover.style.color = cText[c[0]]; cI.style.backgroundColor = c[1];
+    cdots.forEach(function(d, n){ d.style.background = PAL[(n + ci) % 4] === c[0] ? PAL[(n + ci + 1) % 4] : PAL[(n + ci) % 4]; });
+    gsap.fromTo(cLogo, { scale: .9 }, { scale: 1, duration: .8, ease: 'back.out(3)', overwrite: 'auto' });
+  }
+  gsap.timeline()
+    .fromTo(cover, { clipPath: 'circle(0% at 50% 55%)' }, { clipPath: 'circle(150% at 50% 55%)', duration: 1.4, ease: 'expo.inOut' })
+    .from(cLogo, { scale: 0, rotate: -200, duration: 1.4, ease: 'back.out(1.6)' }, .5)
+    .from(cdots, { scale: 0, duration: 1, stagger: .04, ease: 'back.out(3)' }, .9)
+    .from('.cover-top > *, .cover-meta > *', { y: 40, opacity: 0, duration: .9, stagger: .08, ease: 'expo.out' }, 1)
+    .add(function(){ setInterval(coverColor, 1500); });
+  cdots.forEach(function(d){
+    gsap.to(d, { x: 'random(-60,60)', y: 'random(-60,60)', duration: 'random(2.5,5)', ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  });
+  gsap.to('.cover-logo i', { rotate: 4, duration: 2.2, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  var ctl = gsap.timeline({ scrollTrigger: { trigger: cover, start: 'top top', end: 'bottom top', scrub: true } });
+  ctl.to(cLogo, { yPercent: 40, scale: mobile ? 1.8 : 2.4, rotate: 12, ease: 'none' }, 0)
+     .to(cdots, { y: function(){ return gsap.utils.random(-400, -100); }, ease: 'none' }, 0)
+     .to('.cover-top, .cover-meta', { opacity: 0, ease: 'none', duration: .4 }, 0);
+  // celular: o logo da capa reage à inclinação do aparelho
+  if (mobile && window.DeviceOrientationEvent) {
+    var tx = gsap.quickTo(cI, 'x', { duration: .8 }), ty = gsap.quickTo(cI, 'y', { duration: .8 });
+    window.addEventListener('deviceorientation', function(e){ if (e.gamma == null) return; tx(Math.max(-30, Math.min(30, e.gamma)) ); ty(Math.max(-30, Math.min(30, e.beta - 45))); });
+  }
 
   // momento spettacolo: letras pulam com cores, a palavra amplia e o fundo troca
   var bw = document.querySelector('.bw');
@@ -344,8 +417,29 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   gsap.to('.mq-yellow', { keyframes: { backgroundColor: ['#FEBE2A', '#D2418E', '#00BEDF', '#FEBE2A'] }, duration: 6, repeat: -1, ease: 'none' });
 
   // bolinhas da tela 3 entram pulando
-  gsap.from('.sl-grid .fd', { scale: 0, y: 60, duration: 1.2, stagger: .09, ease: 'back.out(2.2)',
-    scrollTrigger: { trigger: '.sl-grid', start: 'top 55%' } });
+  gsap.from('.sl-carr .fd', { scale: 0, y: 60, duration: 1.2, stagger: .09, ease: 'back.out(2.2)',
+    scrollTrigger: { trigger: '.sl-carr', start: 'top 55%' } });
+
+  // carrossel: as cores dos quadrados giram em onda e o logo dá um pulo a cada troca
+  var COMBOS = [['#FEBE2A','#170180'],['#00BEDF','#FFFFFF'],['#D2418E','#FEBE2A'],['#170180','#D2418E'],['#00BEDF','#170180'],['#FEBE2A','#D2418E'],
+                ['#170180','#FEBE2A'],['#D2418E','#FFFFFF'],['#00BEDF','#D2418E'],['#FEBE2A','#FFFFFF'],['#D2418E','#00BEDF'],['#170180','#FFFFFF']];
+  var carRows = [].slice.call(document.querySelectorAll('.sl-carr .carr-track'));
+  var step = 0, carOn = false;
+  ScrollTrigger.create({ trigger: '.sl-carr', start: 'top bottom', end: 'bottom top', onToggle: function(s){ carOn = s.isActive; } });
+  setInterval(function(){
+    if (!carOn) return;
+    step++;
+    carRows.forEach(function(r, ri){
+      var tiles = r.querySelectorAll('.tl');
+      tiles.forEach(function(t, i){
+        var c = COMBOS[(i + ri * 6 + step) % COMBOS.length];
+        t.style.transitionDelay = (i % 12) * .05 + 's';
+        t.querySelector('i').style.transitionDelay = (i % 12) * .05 + 's';
+        t.style.setProperty('--b', c[0]); t.style.setProperty('--f', c[1]);
+      });
+      gsap.fromTo(r.querySelectorAll('.tl i'), { scale: .72, rotate: -6 }, { scale: 1, rotate: 0, duration: .9, ease: 'back.out(3)', stagger: { each: .05 }, overwrite: true });
+    });
+  }, 1700);
 
   // faixas de texto: andam sozinhas e aceleram com a rolagem
   var tracks = [].slice.call(document.querySelectorAll('.mq-track')).map(function(t){
