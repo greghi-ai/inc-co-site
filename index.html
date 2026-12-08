@@ -643,7 +643,7 @@ main,footer{position:relative;z-index:1}
           <div class="card-media"><img src="assets/robinho-capa.jpg" alt="Robinho Jr. dominando a bola sob o letreiro ROBINHO JR e a marca OJR7" loading="lazy"><span class="card-label">Robinho Jr. · OJR7</span><span class="card-plus" aria-hidden="true">+</span></div>
           <div class="card-meta"><p>Marca, mídia kit e gestão de imagem</p><span class="kind">Esporte</span></div>
         </button>
-        <button class="card" data-cat="franquia" data-case="lanota" data-cursor="Ver case">
+        <button class="card" data-cat="franquia" data-case="lanota" data-href="la-nota.html" data-cursor="Ver case">
           <div class="card-media"><img src="assets/lanota-capa.jpg" alt="Logotipo La Nota em creme sobre textura de gelato de chocolate" loading="lazy"><span class="card-label">La Nota</span><span class="card-plus" aria-hidden="true">+</span></div>
           <div class="card-meta"><p>Branding e expansão no Mercadão e na Liberdade</p><span class="kind">Franquia</span></div>
         </button>
@@ -864,6 +864,7 @@ main,footer{position:relative;z-index:1}
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   document.querySelectorAll('.card[data-case]').forEach(function(card){
     card.addEventListener('click', function(){
+      var href = card.getAttribute('data-href'); if (href) { window.location.href = href; return; }
       var c = cases[card.getAttribute('data-case')]; if (!c) return;
       document.getElementById('caseTitle').textContent = c.title;
       document.getElementById('caseSeg').textContent = c.seg;
