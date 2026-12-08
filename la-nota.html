@@ -44,11 +44,11 @@ a{color:inherit}
 .prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:30;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--ln-pink),var(--ln-yellow),var(--ln-cyan))}
 
 /* Capa */
-.cover{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--ln-yellow);color:var(--ln-navy);transition:background-color .8s var(--ease),color .8s var(--ease)}
+.cover{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--ln-yellow);color:var(--ln-navy);transition:background-color .35s ease-out,color .35s ease-out}
 .cover-balls{position:absolute;inset:0;z-index:1}
 .cover-center{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none}
 .cover-logo{position:relative;height:min(58svh,78vw);aspect-ratio:1150/1367;filter:drop-shadow(0 18px 30px rgba(0,0,0,.12))}
-.cover-logo i{position:absolute;inset:0;background:var(--ln-pink);transition:background-color .8s var(--ease);-webkit-mask:url("assets/cases/lanota/logo-v-tight.png") center/contain no-repeat;mask:url("assets/cases/lanota/logo-v-tight.png") center/contain no-repeat}
+.cover-logo i{position:absolute;inset:0;background:var(--ln-pink);transition:background-color .35s ease-out;-webkit-mask:url("assets/cases/lanota/logo-v-tight.png") center/contain no-repeat;mask:url("assets/cases/lanota/logo-v-tight.png") center/contain no-repeat}
 .cover-ui{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(84px,10vw,112px);padding-bottom:clamp(20px,3vw,36px);pointer-events:none}
 .cover-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 .cover-label{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:clamp(11px,.95vw,13px);letter-spacing:.14em;line-height:1.5}
@@ -171,7 +171,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       </div>
       <div class="cover-row">
         <span class="cover-serif">Spettacolo di gelato.</span>
-        <span class="cover-scroll cover-label">Role<b></b></span>
+        <span class="cover-scroll cover-label">Mexa, toque ou role<b></b></span>
         <span class="cover-label r"><b>Entregas</b>Branding · Varejo · Expansão</span>
       </div>
     </div>
@@ -344,20 +344,43 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     var c = CC[n];
     cover.style.backgroundColor = c[0]; cI.style.backgroundColor = c[1]; cover.style.color = c[2];
     var pal = PAL.filter(function(p){ return p !== c[0]; });
-    cBalls.forEach(function(b, i){ gsap.to(b, { backgroundColor: pal[(i + n) % pal.length], duration: .8, overwrite: false }); });
+    cBalls.forEach(function(b, i){ gsap.to(b, { backgroundColor: pal[(i + n) % pal.length], duration: .35, overwrite: false }); });
     steps.querySelectorAll('span').forEach(function(s, i){ s.classList.toggle('on', i === n); });
-    gsap.fromTo('.cover-logo', { scale: .94 }, { scale: 1, duration: .9, ease: 'elastic.out(1,.55)', overwrite: 'auto' });
+    gsap.fromTo('.cover-logo', { scale: .92 }, { scale: 1, duration: .7, ease: 'elastic.out(1,.5)', overwrite: 'auto' });
   }
   coverColor(0);
   gsap.timeline()
     .from('.cover-logo', { scale: .6, opacity: 0, y: 40, duration: 1.4, ease: 'expo.out' })
     .from(cBalls, { scale: 0, duration: 1.2, stagger: .05, ease: 'back.out(2.5)' }, .2)
     .from('.cover-ui .cover-row > *', { y: 24, opacity: 0, duration: 1, stagger: .07, ease: 'expo.out' }, .4);
-  var cTimer = null;
-  function startCycle(){ if (!cTimer) cTimer = setInterval(function(){ coverColor((cStep + 1) % CC.length); }, 1800); }
-  function stopCycle(){ clearInterval(cTimer); cTimer = null; }
-  setTimeout(startCycle, 1600);
-  ScrollTrigger.create({ trigger: cover, start: 'top top', end: 'bottom top', onLeave: stopCycle, onEnterBack: startCycle });
+  // interativo: troca ao mexer o mouse, clicar/tocar, rolar ou inclinar o celular; sozinha se ninguém mexe
+  var lastSwap = 0, travel = 0, lx = null, ly = null, coverOn = true;
+  function nextColor(burst){
+    var now = performance.now(); if (now - lastSwap < 280) return; lastSwap = now;
+    coverColor((cStep + 1) % CC.length);
+    if (burst) cBalls.forEach(function(b){
+      gsap.fromTo(b, { scale: 1.5 }, { scale: 1, duration: .7, ease: 'elastic.out(1,.5)', overwrite: false });
+    });
+  }
+  cover.addEventListener('pointermove', function(e){
+    if (lx !== null) travel += Math.hypot(e.clientX - lx, e.clientY - ly);
+    lx = e.clientX; ly = e.clientY;
+    if (travel > 260) { travel = 0; nextColor(false); }
+  });
+  cover.addEventListener('pointerdown', function(){ nextColor(true); });
+  cover.style.cursor = 'pointer';
+  ScrollTrigger.create({ trigger: cover, start: 'top top', end: 'bottom top',
+    onUpdate: function(s){ if (Math.abs(s.getVelocity()) > 120) nextColor(false); },
+    onToggle: function(s){ coverOn = s.isActive; } });
+  setInterval(function(){ if (coverOn && performance.now() - lastSwap > 1400) nextColor(false); }, 1400);
+  if (window.DeviceOrientationEvent) {
+    var lastG = null;
+    window.addEventListener('deviceorientation', function(e){
+      if (!coverOn || e.gamma == null) return;
+      if (lastG !== null && Math.abs(e.gamma - lastG) > 12) { nextColor(false); lastG = e.gamma; }
+      if (lastG === null) lastG = e.gamma;
+    });
+  }
   gsap.to('.cover-center', { yPercent: 22, ease: 'none', scrollTrigger: { trigger: cover, start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.cover-balls', { yPercent: -14, ease: 'none', scrollTrigger: { trigger: cover, start: 'top top', end: 'bottom top', scrub: true } });
 
@@ -416,7 +439,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     var at = i - 1;
     dtl.to(slides[i], { xPercent: 0, y: 0, rotate: 0, scale: 1, duration: .62 }, at + .19)
        .to(slides[i - 1], { scale: .8, opacity: 0, yPercent: -6, duration: .62 }, at + .19)
-       .to(deck, { backgroundColor: BG[i], duration: .26, ease: 'none' }, at + .37)
+       .to(deck, { backgroundColor: BG[i], duration: .14, ease: 'none' }, at + .43)
        .to(slides[i].querySelector('.sl-in'), { keyframes: { scale: [1.15, 1] }, duration: .62 }, at + .19);
   }
   dtl.to({}, { duration: .19 }); // pausa final na última tela
@@ -434,7 +457,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     carOn = slides[k].classList.contains('sl-carr');
   }
   setActive(0);
-  var per = mobile ? 70 : 95;
+  var per = mobile ? 50 : 60;
   var dst = ScrollTrigger.create({ trigger: deck, start: 'top top', end: '+=' + (N - 1) * per + '%', pin: pin, scrub: 1, animation: dtl, invalidateOnRefresh: true,
     onUpdate: function(s){ setActive(Math.max(0, Math.min(N - 1, Math.floor(s.progress * (N - 1) + .5)))); } });
   pips.forEach(function(p, k){
