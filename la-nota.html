@@ -5,33 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>La Nota · Case Inc&amp;Co</title>
 <meta name="description" content="La Nota, spettacolo di gelato: identidade visual, embalagens, quiosques no Mercadão e na Liberdade e ativações. Um case da Inc&amp;Co.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#FEBE2A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="image" href="assets/cases/lanota/logo-v-tight.png">
 <style>
 @font-face{font-family:"Nadea";src:url("assets/fonts/Nadea-Medium.woff") format("woff");font-weight:500;font-display:swap}
 @font-face{font-family:"Nadea";src:url("assets/fonts/Nadea-Bold.woff") format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:"Nadea";src:url("assets/fonts/Nadea-ExtraBold.woff") format("woff");font-weight:800;font-display:swap}
 @font-face{font-family:"Nadea";src:url("assets/fonts/Nadea-Black.woff") format("woff");font-weight:900;font-display:swap}
 :root{
-  --ink:#000;--ink-2:#121212;--paper:#fff;--mute:#8F8F8F;--line:rgba(255,255,255,.16);--accent:#FFDD00;
+  --ink:#000;--paper:#fff;--mute:#8F8F8F;--line:rgba(255,255,255,.16);--accent:#FFDD00;
   --f-display:"Nadea","Metropolis","Gotham",system-ui,sans-serif;
   --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-serif:"Instrument Serif",Georgia,serif;
   --pad-x:clamp(16px,4vw,56px);
-  /* paleta La Nota */
   --ln-navy:#170180;--ln-cyan:#00BEDF;--ln-pink:#D2418E;--ln-yellow:#FEBE2A;--ln-cream:#F7EFDC;--ln-cream-2:#FCF8EC;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
-body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:16px;line-height:1.5;overflow-x:hidden}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:16px;line-height:1.5;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{padding-left:var(--pad-x);padding-right:var(--pad-x)}
 .small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .amp{font-family:var(--f-serif);font-weight:400;font-style:normal;color:var(--accent)}
+.ball{position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
 
 /* Navegação */
 .nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;height:64px;mix-blend-mode:difference}
@@ -40,21 +41,29 @@ a{color:inherit}
 .nav-right{display:flex;gap:8px}
 .pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border:1px solid rgba(255,255,255,.7);border-radius:999px;font-size:14px;text-decoration:none;color:#fff;transition:background .3s,color .3s}
 .pill:hover{background:#fff;color:#000}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:30;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--ln-pink),var(--ln-yellow),var(--ln-cyan))}
 
 /* Capa */
-.cover{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#FEBE2A;color:#170180;display:grid;place-items:center;transition:background-color .9s var(--ease),color .9s var(--ease)}
-.cover-logo{position:relative;z-index:2;width:min(68vw,44svh);aspect-ratio:1150/1367;transform-origin:50% 50%}
-.cover-logo i{position:absolute;inset:0;background:#D2418E;transition:background-color .9s var(--ease);-webkit-mask:url("assets/cases/lanota/logo-v-tight.png") center/contain no-repeat;mask:url("assets/cases/lanota/logo-v-tight.png") center/contain no-repeat}
-.cover-meta{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:clamp(18px,3vw,36px);font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:clamp(11px,1vw,14px);letter-spacing:.12em}
-.cover-meta .serif{font-family:var(--f-serif);font-weight:400;font-style:italic;text-transform:none;letter-spacing:0;font-size:clamp(1.4rem,2.6vw,2.4rem);line-height:1}
-.cover-top{position:absolute;left:0;right:0;top:clamp(76px,9vw,110px);display:flex;justify-content:space-between;font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:clamp(11px,1vw,14px);letter-spacing:.12em}
-.cover-scroll{display:inline-flex;align-items:center;gap:10px}
-.cover-scroll b{display:inline-block;width:1px;height:38px;background:currentColor;transform-origin:top;animation:scrl 1.6s ease-in-out infinite}
-@keyframes scrl{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.cdot{position:absolute;border-radius:50%;pointer-events:none}
-@media (max-width:760px){.cover-meta{flex-direction:column;align-items:flex-start}.cover-meta .cover-scroll{display:none}}
+.cover{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--ln-yellow);color:var(--ln-navy);transition:background-color .8s var(--ease),color .8s var(--ease)}
+.cover-balls{position:absolute;inset:0;z-index:1}
+.cover-center{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none}
+.cover-logo{position:relative;height:min(58svh,78vw);aspect-ratio:1150/1367;filter:drop-shadow(0 18px 30px rgba(0,0,0,.12))}
+.cover-logo i{position:absolute;inset:0;background:var(--ln-pink);transition:background-color .8s var(--ease);-webkit-mask:url("assets/cases/lanota/logo-v-tight.png") center/contain no-repeat;mask:url("assets/cases/lanota/logo-v-tight.png") center/contain no-repeat}
+.cover-ui{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(84px,10vw,112px);padding-bottom:clamp(20px,3vw,36px);pointer-events:none}
+.cover-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.cover-label{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:clamp(11px,.95vw,13px);letter-spacing:.14em;line-height:1.5}
+.cover-label b{display:block;font-weight:800;opacity:.55}
+.cover-serif{font-family:var(--f-serif);font-style:italic;font-size:clamp(1.5rem,2.8vw,2.6rem);line-height:1}
+.cover-scroll{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cover-scroll b{display:block;width:1px;height:40px;background:currentColor;transform-origin:top;animation:scrl 1.8s ease-in-out infinite}
+@keyframes scrl{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.cover-steps{display:flex;gap:6px}
+.cover-steps span{width:22px;height:3px;border-radius:2px;background:currentColor;opacity:.25;transition:opacity .4s}
+.cover-steps span.on{opacity:1}
+@media (max-width:760px){.cover-row .cover-scroll{display:none}.cover-row{flex-wrap:wrap}.cover-label.r{text-align:right}}
+
 /* Abertura */
-.intro{display:grid;align-content:end;gap:clamp(28px,5vw,64px);padding-top:clamp(80px,12vw,160px);padding-bottom:clamp(40px,6vw,80px);position:relative;overflow:hidden}
+.intro{display:grid;gap:clamp(28px,5vw,64px);padding-top:clamp(80px,12vw,160px);padding-bottom:clamp(56px,8vw,110px);position:relative}
 .intro-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .intro h1{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(4.2rem,15vw,15rem);line-height:.84;letter-spacing:-.01em;margin:10px 0 0}
 .intro .tag{font-family:var(--f-serif);font-size:clamp(1.6rem,3.4vw,3.2rem);line-height:1;color:var(--ln-yellow);margin:0}
@@ -63,27 +72,50 @@ a{color:inherit}
 .intro-grid p{margin:0;color:#d6d6d6;font-size:clamp(15px,1.15vw,17px)}
 .facts{display:flex;flex-wrap:wrap;gap:8px}
 .facts span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:#cfcfcf}
-.dots{position:absolute;inset:0;pointer-events:none;z-index:-1}
-.dot-f{position:absolute;border-radius:50%;opacity:.9;animation:float 14s ease-in-out infinite alternate}
-@keyframes float{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(18px,-26px,0)}100%{transform:translate3d(-14px,14px,0)}}
-@media (max-width:760px){.intro-grid{grid-template-columns:1fr}.dots{opacity:.35}}
+.ch{display:inline-block}
+.line-mask{display:block;overflow:hidden;padding-bottom:.04em}
+@media (max-width:760px){.intro-grid{grid-template-columns:1fr}}
 
-/* Sequência de telas 16:9 */
-.slides{display:grid;gap:0}
-.sl{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;background:var(--ink-2)}
-.sl-in{position:absolute;inset:0;will-change:transform}
+/* Momento spettacolo */
+.boom{position:relative;height:100svh;overflow:hidden;display:grid;place-items:center;background:var(--ln-pink);color:var(--ln-cream-2)}
+.boom-balls{position:absolute;inset:0}
+.boom-word{position:relative;z-index:2;font-family:var(--f-serif);font-style:italic;font-size:clamp(4rem,17vw,19rem);line-height:.9;text-align:center;white-space:nowrap}
+.boom-word small{display:block;font-family:var(--f-display);font-style:normal;font-weight:900;text-transform:uppercase;font-size:.2em;letter-spacing:.14em;margin-top:.2em}
+.boom-word .bc{display:inline-block;will-change:transform}
+
+/* Vídeo */
+.band-wrap{padding:clamp(40px,6vw,80px) 0;background:#000}
+.band{margin:0 auto;width:100%;aspect-ratio:1920/720;overflow:hidden;background:#9aab3a;will-change:transform}
+.band video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Faixas */
+.mq{overflow:hidden;white-space:nowrap;padding:clamp(14px,2vw,26px) 0;font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(2rem,6vw,5.6rem);line-height:1}
+.mq-track{display:inline-flex;will-change:transform}
+.mq-track span{padding-right:.5em}
+.mq-track i{font-family:var(--f-serif);font-style:italic;font-weight:400;text-transform:none}
+.mq-pink{background:var(--ln-pink);color:var(--ln-cream-2)}
+.mq-yellow{background:var(--ln-yellow);color:var(--ln-navy)}
+
+/* Apresentação: as telas trocam no centro durante a rolagem */
+.deck{position:relative;background:var(--ln-pink)}
+.deck-pin{position:relative;height:100svh;overflow:hidden;display:grid;place-items:center}
+.deck-balls{position:absolute;inset:0}
+.stage{position:relative;z-index:2;width:min(90vw,calc((100svh - 190px) * 1.7778));aspect-ratio:16/9}
+.sl{position:absolute;inset:0;margin:0;overflow:hidden;border-radius:clamp(12px,1.6vw,24px);background:#111;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);will-change:transform}
+.sl-in{position:absolute;inset:0}
 .sl img.base{width:100%;height:100%;object-fit:cover}
-/* telas que vão virar vídeo: enquanto o arquivo não chega, um zoom lento dá vida ao still */
-.sl.motion img.base{animation:kb 16s ease-in-out infinite alternate}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
 .sl .ov{position:absolute;top:0;bottom:0;height:100%;object-fit:cover}
 .sl video{position:absolute;top:0;bottom:0;height:100%;object-fit:cover}
+.deck-ui{position:absolute;left:0;right:0;bottom:clamp(18px,3vh,34px);z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff;mix-blend-mode:difference}
+.deck-num{font-family:var(--f-display);font-weight:900;font-size:clamp(1.4rem,2.4vw,2.2rem);line-height:1;letter-spacing:.02em;min-width:4.5ch}
+.deck-num small{font-size:.5em;opacity:.6}
+.pips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.pips button{appearance:none;border:0;padding:8px 0;background:none;cursor:pointer}
+.pips button i{display:block;width:clamp(10px,1.6vw,22px);height:3px;border-radius:2px;background:#fff;opacity:.3;transition:opacity .3s,transform .3s}
+.pips button.on i{opacity:1;transform:scaleY(1.6)}
+.deck-hint{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:.14em;min-width:4.5ch;text-align:right}
+@media (max-width:760px){.stage{width:92vw}.deck-hint{display:none}.pips button i{width:8px}}
 
-/* Tela 3: grade de logos com os elementos flutuando na paleta */
-@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(2vw,-1.6vw,0) scale(1.06)}100%{transform:translate3d(-1.4vw,1vw,0) scale(.96)}}
-
-.band{margin:0;aspect-ratio:1920/720;overflow:hidden;background:#9aab3a}
-.band video{width:100%;height:100%;object-fit:cover;display:block}
 /* Tela 3 em carrossel */
 .sl-carr{background:var(--ln-cream-2)}
 .carr{position:absolute;left:0;right:0;top:0;height:64%;display:grid;grid-template-rows:1fr 1fr}
@@ -93,33 +125,12 @@ a{color:inherit}
 .tl i{position:absolute;inset:0;background:var(--f);transition:background-color .8s var(--ease);-webkit-mask:url("assets/cases/lanota/logo-h.png") center/100% 100% no-repeat;mask:url("assets/cases/lanota/logo-h.png") center/100% 100% no-repeat}
 .tl.v i{-webkit-mask-image:url("assets/cases/lanota/logo-v.png");mask-image:url("assets/cases/lanota/logo-v.png")}
 .sl-carr .float-zone{position:absolute;left:0;right:0;top:64%;bottom:0}
-.sl-carr .fd{position:absolute;width:clamp(28px,5.2vw,100px);aspect-ratio:1;border-radius:50%;animation:drift 9s ease-in-out infinite alternate}
-/* Faixas com texto correndo */
-.mq{overflow:hidden;white-space:nowrap;padding:clamp(14px,2vw,26px) 0;font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(2rem,6vw,5.6rem);line-height:1}
-.mq-track{display:inline-flex;will-change:transform}
-.mq-track span{padding-right:.5em}
-.mq-track i{font-family:var(--f-serif);font-style:italic;font-weight:400;text-transform:none}
-.mq-pink{background:var(--ln-pink);color:var(--ln-cream-2)}
-.mq-yellow{background:var(--ln-yellow);color:var(--ln-navy)}
-/* Barra de progresso e contador */
-.prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:30;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--ln-pink),var(--ln-yellow),var(--ln-cyan))}
-.count{position:fixed;left:var(--pad-x);bottom:20px;z-index:30;font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.1em;color:#fff;mix-blend-mode:difference;opacity:0;transition:opacity .4s}
-.count.on{opacity:1}
-/* Título por letra */
-.ch{display:inline-block;will-change:transform}
-.line-mask{display:block;overflow:hidden;padding-bottom:.04em}
-/* Momento "spettacolo": palavra gigante que amplia e troca de cor */
-.boom{position:relative;height:100svh;overflow:hidden;display:grid;place-items:center;background:var(--ln-pink);color:var(--ln-cream-2)}
-.boom-word{font-family:var(--f-serif);font-style:italic;font-size:clamp(4rem,17vw,19rem);line-height:.9;text-align:center;white-space:nowrap}
-.boom-word small{display:block;font-family:var(--f-display);font-style:normal;font-weight:900;text-transform:uppercase;font-size:.22em;letter-spacing:.12em;margin-top:.15em}
-.boom-word .bc{display:inline-block}
-.boom-dot{position:absolute;border-radius:50%;pointer-events:none}
-/* Blocos ampliando sobre o fundo que troca de cor */
-.slides{gap:clamp(10px,2vw,28px);padding:clamp(10px,2vw,28px) 0;overflow-x:clip}
-.sl{will-change:transform;transform-origin:50% 50%}
-/* Cursor colorido */
-.cur{position:fixed;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--ln-pink);pointer-events:none;z-index:40;mix-blend-mode:normal;display:none}
+.sl-carr .fd{position:absolute;width:clamp(18px,4.4vw,84px);aspect-ratio:1;border-radius:50%}
+
+/* Cursor */
+.cur{position:fixed;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--ln-pink);pointer-events:none;z-index:40;display:none}
 @media (pointer:fine){.cur{display:block}}
+
 /* Fecho */
 .outro{display:grid;gap:28px;padding-top:clamp(64px,10vw,140px);padding-bottom:clamp(48px,8vw,100px)}
 .outro h2{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,8vw,7.5rem);line-height:.9;margin:0}
@@ -129,13 +140,18 @@ a{color:inherit}
 .next{font-family:var(--f-display);font-weight:800;text-transform:uppercase;text-decoration:none;font-size:clamp(1.2rem,2.4vw,2rem)}
 .next span{display:block;font-family:var(--f-body);font-weight:400;text-transform:none;font-size:13px;color:var(--mute)}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;padding-bottom:28px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+
+/* Sem JavaScript: as telas aparecem em sequência normal */
+.no-js .deck-pin{height:auto;display:block;padding:24px 0}
+.no-js .stage{width:auto}
+.no-js .sl{position:relative;margin:0 auto 16px;width:min(92vw,1400px);aspect-ratio:16/9}
+.no-js .deck-ui{display:none}
 </style>
 </head>
-<body>
+<body class="no-js">
 
 <div class="prog" aria-hidden="true"></div>
 <div class="cur" aria-hidden="true"></div>
-<div class="count" aria-hidden="true"><span class="cn">01</span> / 14</div>
 <header class="nav wrap">
   <a class="brand" href="index.html" aria-label="Inc&amp;Co, voltar ao início"><svg class="brand-logo" viewBox="1315.37 830.95 472.10 105.16" role="img" aria-label="Inc&amp;Co"><g fill="currentColor"><path d="M 1315.36 832.98 L 1337.67 832.98 L 1337.67 934.37 L 1315.36 934.37 Z M 1315.36 832.98"/><path d="M 1345.70 856.73 L 1367.72 856.73 L 1367.72 867.74 C 1372.79 861.22 1379.31 855.28 1390.46 855.28 C 1407.12 855.28 1416.82 866.29 1416.82 884.11 L 1416.82 934.37 L 1394.81 934.37 L 1394.81 891.06 C 1394.81 880.63 1389.88 875.27 1381.48 875.27 C 1373.08 875.27 1367.72 880.63 1367.72 891.06 L 1367.72 934.37 L 1345.70 934.37 Z M 1345.70 856.73"/><path d="M 1423.49 895.99 L 1423.49 895.70 C 1423.49 873.53 1440.43 855.28 1464.19 855.28 C 1478.82 855.28 1487.94 860.21 1495.19 868.32 L 1481.71 882.81 C 1476.79 877.59 1471.87 874.26 1464.04 874.26 C 1453.03 874.26 1445.21 883.96 1445.21 895.41 L 1445.21 895.70 C 1445.21 907.57 1452.89 917.14 1464.91 917.14 C 1472.30 917.14 1477.37 913.95 1482.73 908.88 L 1495.62 921.91 C 1488.09 930.17 1479.40 936.11 1463.90 936.11 C 1440.58 936.11 1423.49 918.15 1423.49 895.99"/><path class="lamp" d="M 1561.89 854.71 L 1561.89 854.41 C 1561.89 846.30 1555.81 840.37 1547.55 840.37 C 1538.43 840.37 1532.20 846.74 1532.20 855 L 1532.20 855.28 C 1532.20 861.22 1534.66 865.71 1542.34 873.97 C 1555.23 869.62 1561.89 863.40 1561.89 854.71 M 1564.94 912.64 L 1537.85 884.69 C 1524.38 889.61 1518.44 897.87 1518.44 906.42 L 1518.44 906.71 C 1518.44 917.57 1527.13 925.83 1539.59 925.83 C 1549.15 925.83 1557.55 920.75 1564.94 912.64 M 1571.89 919.74 C 1562.62 929.74 1551.90 935.53 1538.72 935.53 C 1520.47 935.53 1506.85 924.08 1506.85 907.14 L 1506.85 906.85 C 1506.85 893.38 1515.83 883.67 1531.33 877.59 C 1524.38 869.48 1521.19 863.25 1521.19 855.28 L 1521.19 855 C 1521.19 841.67 1531.91 830.95 1547.99 830.95 C 1562.18 830.95 1572.61 841.23 1572.61 853.83 L 1572.61 854.12 C 1572.61 867.02 1563.49 875.27 1548.71 880.49 L 1571.89 904.10 C 1576.38 897.58 1580.44 889.90 1584.06 881.50 L 1593.47 885.85 C 1588.98 895.41 1584.35 904.10 1578.84 911.34 L 1596.51 929.44 L 1587.82 936.11 Z M 1571.89 919.74"/><path d="M 1608.28 883.96 L 1608.28 883.67 C 1608.28 854.85 1630.01 831.24 1661.15 831.24 C 1680.27 831.24 1691.71 837.61 1701.13 846.88 L 1686.94 863.25 C 1679.12 856.15 1671.15 851.81 1661.01 851.81 C 1643.92 851.81 1631.60 866.00 1631.60 883.39 L 1631.60 883.67 C 1631.60 901.06 1643.63 915.54 1661.01 915.54 C 1672.60 915.54 1679.69 910.91 1687.66 903.66 L 1701.85 918.00 C 1691.42 929.16 1679.84 936.11 1660.28 936.11 C 1630.44 936.11 1608.28 913.08 1608.28 883.96"/><path d="M 1765.73 895.99 L 1765.73 895.70 C 1765.73 884.25 1757.48 874.26 1745.31 874.26 C 1732.71 874.26 1725.18 883.96 1725.18 895.41 L 1725.18 895.70 C 1725.18 907.14 1733.43 917.14 1745.60 917.14 C 1758.20 917.14 1765.73 907.43 1765.73 895.99 M 1703.45 895.99 L 1703.45 895.70 C 1703.45 873.39 1721.41 855.28 1745.60 855.28 C 1769.65 855.28 1787.46 873.10 1787.46 895.41 L 1787.46 895.70 C 1787.46 918.00 1769.50 936.11 1745.31 936.11 C 1721.27 936.11 1703.45 918.29 1703.45 895.99"/></g></svg></a>
   <div class="nav-right">
@@ -146,22 +162,22 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 
 <main>
   <section class="cover" aria-label="La Nota, capa do case">
-    <div class="cover-top wrap"><span>Case 01</span><span>Franquia</span></div>
-    <div class="cover-logo" role="img" aria-label="Logotipo La Nota"><i></i></div>
-    <div class="cover-meta wrap">
-      <span class="serif">Spettacolo di gelato.</span>
-      <span class="cover-scroll">Role <b></b></span>
-      <span>Branding · Varejo · Expansão</span>
+    <div class="cover-balls" aria-hidden="true"></div>
+    <div class="cover-center"><div class="cover-logo" role="img" aria-label="Logotipo La Nota, spettacolo di gelato"><i></i></div></div>
+    <div class="cover-ui wrap">
+      <div class="cover-row">
+        <span class="cover-label"><b>Case 01</b>La Nota</span>
+        <span class="cover-label r"><b>Franquia</b>São Paulo · SP</span>
+      </div>
+      <div class="cover-row">
+        <span class="cover-serif">Spettacolo di gelato.</span>
+        <span class="cover-scroll cover-label">Role<b></b></span>
+        <span class="cover-label r"><b>Entregas</b>Branding · Varejo · Expansão</span>
+      </div>
     </div>
   </section>
 
   <section class="intro wrap" aria-labelledby="t">
-    <div class="dots" aria-hidden="true">
-      <span class="dot-f" style="width:9vw;max-width:130px;aspect-ratio:1;background:var(--ln-pink);right:8%;top:18%"></span>
-      <span class="dot-f" style="width:5vw;max-width:70px;aspect-ratio:1;background:var(--ln-cyan);right:24%;top:34%;animation-delay:-4s"></span>
-      <span class="dot-f" style="width:7vw;max-width:100px;aspect-ratio:1;background:var(--ln-yellow);right:14%;top:46%;animation-delay:-8s"></span>
-      <span class="dot-f" style="width:4vw;max-width:56px;aspect-ratio:1;background:var(--ln-navy);border:1px solid #2a1aa0;right:31%;top:16%;animation-delay:-2s"></span>
-    </div>
     <div class="intro-top">
       <div>
         <span class="small">Case · Franquia · Branding, varejo &amp; expansão</span>
@@ -178,64 +194,79 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   </section>
 
   <section class="boom" aria-label="Spettacolo di gelato">
+    <div class="boom-balls" aria-hidden="true"></div>
     <div class="boom-word"><span class="bw">Spettacolo</span><small>di gelato</small></div>
   </section>
 
-  <section class="band" aria-label="Vídeo La Nota">
-    <video autoplay muted loop playsinline preload="metadata" poster="assets/cases/lanota/colher-poster.jpg" aria-label="Colher raspando o logotipo La Nota em gelatos de pistache, creme e morango">
-      <source src="assets/cases/lanota/colher-960.mp4" type="video/mp4" media="(max-width: 760px)">
-      <source src="assets/cases/lanota/colher.mp4" type="video/mp4">
-    </video>
+  <div class="band-wrap">
+    <section class="band" aria-label="Vídeo La Nota">
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/cases/lanota/colher-poster.jpg" aria-label="Colher raspando o logotipo La Nota em gelatos de pistache, creme e morango">
+        <source src="assets/cases/lanota/colher-960.mp4" type="video/mp4" media="(max-width: 760px)">
+        <source src="assets/cases/lanota/colher.mp4" type="video/mp4">
+      </video>
+    </section>
+  </div>
+
+  <div class="mq mq-pink" aria-hidden="true"><div class="mq-track"><span>Spettacolo di gelato <i>&amp;</i> alma italiana <i>&amp;</i> Mercadão <i>&amp;</i> Liberdade <i>&amp;</i> </span></div></div>
+
+  <section class="deck" aria-label="Galeria do case La Nota">
+    <div class="deck-pin">
+      <div class="deck-balls" aria-hidden="true"></div>
+      <div class="stage">
+        <!-- 1 · estático -->
+        <figure class="sl"><img class="base" src="assets/cases/lanota/s01-1200.jpg" srcset="assets/cases/lanota/s01-1200.jpg 1200w, assets/cases/lanota/s01-2400.jpg 2400w" sizes="(max-width: 760px) 92vw, 90vw" alt="Três copos de gelato La Nota empilhados, em rosa, azul e amarelo" loading="eager"></figure>
+        <!-- 2 · motion vídeo 1 -->
+        <figure class="sl motion" data-video="motion-video-1"><img class="base" src="assets/cases/lanota/s02-1200.jpg" srcset="assets/cases/lanota/s02-1200.jpg 1200w, assets/cases/lanota/s02-2400.jpg 2400w" sizes="(max-width: 760px) 92vw, 90vw" alt="Logotipo La Nota sobre ilustração da Torre de Pisa e mão segurando casquinha com o logo" loading="lazy"></figure>
+        <!-- 3 · motion vídeo 2: carrossel de logos trocando de cor + elementos flutuando -->
+        <figure class="sl sl-carr" aria-label="Versões de cor do logotipo La Nota em carrossel">
+          <div class="carr">
+            <div class="carr-row"><div class="mq-track carr-track" data-dir="1"><div class="tl h" style="--b:#FEBE2A;--f:#170180"><i></i></div><div class="tl h" style="--b:#00BEDF;--f:#FFFFFF"><i></i></div><div class="tl h" style="--b:#D2418E;--f:#FEBE2A"><i></i></div><div class="tl h" style="--b:#170180;--f:#D2418E"><i></i></div><div class="tl h" style="--b:#00BEDF;--f:#170180"><i></i></div><div class="tl h" style="--b:#FEBE2A;--f:#D2418E"><i></i></div></div></div>
+            <div class="carr-row"><div class="mq-track carr-track" data-dir="-1"><div class="tl v" style="--b:#170180;--f:#FEBE2A"><i></i></div><div class="tl v" style="--b:#D2418E;--f:#FFFFFF"><i></i></div><div class="tl v" style="--b:#00BEDF;--f:#D2418E"><i></i></div><div class="tl v" style="--b:#FEBE2A;--f:#FFFFFF"><i></i></div><div class="tl v" style="--b:#D2418E;--f:#00BEDF"><i></i></div><div class="tl v" style="--b:#170180;--f:#FFFFFF"><i></i></div></div></div>
+          </div>
+          <div class="float-zone" aria-hidden="true">
+            <span class="fd" style="left:28%;top:28%;background:var(--ln-navy)"></span>
+            <span class="fd" style="left:39%;top:48%;background:var(--ln-cyan);animation-delay:-2s"></span>
+            <span class="fd" style="left:50%;top:22%;background:var(--ln-pink);animation-delay:-4s"></span>
+            <span class="fd" style="left:61%;top:44%;background:var(--ln-yellow);animation-delay:-6s"></span>
+            <span class="fd" style="left:72%;top:26%;background:var(--ln-cream);animation-delay:-3s"></span>
+            <span class="fd" style="left:82%;top:46%;background:#FFFDF6;box-shadow:inset 0 0 0 1px #eee6d2;animation-delay:-5s"></span>
+          </div>
+        </figure>
+        <!-- 4 · estático -->
+        <figure class="sl"><img class="base" src="assets/cases/lanota/s04-1200.jpg" srcset="assets/cases/lanota/s04-1200.jpg 1200w, assets/cases/lanota/s04-2400.jpg 2400w" sizes="(max-width: 760px) 92vw, 90vw" alt="Pilha de copos La Nota nas três cores da marca" loading="lazy"></figure>
+        <!-- 5 · gif loop 1 + estático -->
+        <figure class="sl" data-gif-left="0" data-gif-width="75.08"><img class="base" src="assets/cases/lanota/s05-1200.jpg" srcset="assets/cases/lanota/s05-1200.jpg 1200w, assets/cases/lanota/s05-2400.jpg 2400w" sizes="(max-width: 760px) 92vw, 90vw" alt="Logotipo La Nota em gelato rosa sobre fundo amarelo e copo azul La Nota no Mercadão" loading="lazy"></figure>
+        <!-- 6 · vídeo 4 drone -->
+        <figure class="sl motion" data-video="video-4-drone"><img class="base" src="assets/cases/lanota/s06-1200.jpg" srcset="assets/cases/lanota/s06-1200.jpg 1200w, assets/cases/lanota/s06-2400.jpg 2400w" sizes="(max-width: 760px) 92vw, 90vw" alt="Quiosque La Nota no Mercadão de São Paulo visto de cima" loading="lazy"></figure>
+        <!-- 7 · estático -->
+        <figure class="sl"><img class="base" src="assets/cases/lanota/s07-1200.jpg" srcset="assets/cases/lanota/s07-1200.jpg 1200w, assets/cases/lanota/s07-2400.jpg 2400w" sizes="(max-width: 760px) 92vw, 90vw" alt="Casquinha gigante La Nota na parede do quiosque e moça segurando duas casquinhas" loading="lazy"></figure>
+        <!-- 8 · vídeo 5 + estático -->
+        <figure class="sl motion" data-video="video-5" data-video-width="68.5"><img class="base" src="assets/cases/lanota/s08-1200.jpg" srcset="assets/cases/lanota/s08-1200.jpg 1200w, assets/cases/lanota/s08-2400.jpg 2400w" sizes="(max-width: 760px) 92vw, 90vw" alt="Painel digital A alma da Itália e copo La Nota na Liberdade" loading="lazy"></figure>
+        <!-- 9 · estático -->
+        <figure class="sl"><img class="base" src="assets/cases/lanota/s09-1200.jpg" srcset="assets/cases/lanota/s09-1200.jpg 1200w, assets/cases/lanota/s09-2400.jpg 2400w" sizes="(max-width: 760px) 92vw, 90vw" alt="Potes de creme de avelã Que La Nota e calda de pistacchio" loading="lazy"></figure>
+        <!-- 10 · estático -->
+        <figure class="sl"><img class="base" src="assets/cases/lanota/s10-1200.jpg" srcset="assets/cases/lanota/s10-1200.jpg 1200w, assets/cases/lanota/s10-2400.jpg 2400w" sizes="(max-width: 760px) 92vw, 90vw" alt="Alma italiana no coração de SP: vitrine de gelatos e cliente com copo La Nota" loading="lazy"></figure>
+        <!-- 11 · estático + 2 gifs em loop -->
+        <figure class="sl"><img class="base" src="assets/cases/lanota/s11-1200.jpg" srcset="assets/cases/lanota/s11-1200.jpg 1200w, assets/cases/lanota/s11-2400.jpg 2400w" sizes="(max-width: 760px) 92vw, 90vw" alt="Casquinha com caldas de chocolate e pistacchio e os potes La Nota" loading="lazy">
+          <img class="ov" src="assets/cases/lanota/gif-creme.webp" alt="" aria-hidden="true" loading="lazy" style="left:34.25%;width:34.46%">
+          <img class="ov" src="assets/cases/lanota/gif-pistacchio.webp" alt="" aria-hidden="true" loading="lazy" style="left:68.71%;width:31.29%">
+        </figure>
+        <!-- 12 · vídeo 3 -->
+        <figure class="sl motion" data-video="video-3"><img class="base" src="assets/cases/lanota/s12-1200.jpg" srcset="assets/cases/lanota/s12-1200.jpg 1200w, assets/cases/lanota/s12-2400.jpg 2400w" sizes="(max-width: 760px) 92vw, 90vw" alt="Logotipo La Nota vazado sobre amarelo mostrando o quiosque" loading="lazy"></figure>
+        <!-- 13 · estático -->
+        <figure class="sl"><img class="base" src="assets/cases/lanota/s13-1200.jpg" srcset="assets/cases/lanota/s13-1200.jpg 1200w, assets/cases/lanota/s13-2400.jpg 2400w" sizes="(max-width: 760px) 92vw, 90vw" alt="Logo La Nota marcado no gelato de morango e copo La Nota com café no Mercadão" loading="lazy"></figure>
+        <!-- 14 · vídeo La Nota 2 -->
+        <figure class="sl motion" data-video="video-la-nota-2"><img class="base" src="assets/cases/lanota/s14-1200.jpg" srcset="assets/cases/lanota/s14-1200.jpg 1200w, assets/cases/lanota/s14-2400.jpg 2400w" sizes="(max-width: 760px) 92vw, 90vw" alt="Vitrine de gelatos com o logotipo La Nota" loading="lazy"></figure>
+      </div>
+      <div class="deck-ui wrap" aria-hidden="true">
+        <span class="deck-num"><span class="cn">01</span><small> / 14</small></span>
+        <div class="pips"></div>
+        <span class="deck-hint">Role</span>
+      </div>
+    </div>
   </section>
 
-  <section class="slides" aria-label="Galeria do case La Nota">
-    <!-- 1 · estático -->
-    <figure class="sl"><img class="base" src="assets/cases/lanota/s01-1200.jpg" srcset="assets/cases/lanota/s01-1200.jpg 1200w, assets/cases/lanota/s01-2400.jpg 2400w" sizes="100vw" alt="Três copos de gelato La Nota empilhados, em rosa, azul e amarelo" loading="eager"></figure>
-    <!-- 2 · motion vídeo 1 -->
-    <figure class="sl motion" data-video="motion-video-1"><img class="base" src="assets/cases/lanota/s02-1200.jpg" srcset="assets/cases/lanota/s02-1200.jpg 1200w, assets/cases/lanota/s02-2400.jpg 2400w" sizes="100vw" alt="Logotipo La Nota sobre ilustração da Torre de Pisa e mão segurando casquinha com o logo" loading="lazy"></figure>
-    <!-- 3 · motion vídeo 2: carrossel de logos trocando de cor + elementos flutuando -->
-    <figure class="sl sl-carr" aria-label="Versões de cor do logotipo La Nota em carrossel">
-      <div class="carr">
-        <div class="carr-row"><div class="mq-track carr-track" data-dir="1"><div class="tl h" style="--b:#FEBE2A;--f:#170180"><i></i></div><div class="tl h" style="--b:#00BEDF;--f:#FFFFFF"><i></i></div><div class="tl h" style="--b:#D2418E;--f:#FEBE2A"><i></i></div><div class="tl h" style="--b:#170180;--f:#D2418E"><i></i></div><div class="tl h" style="--b:#00BEDF;--f:#170180"><i></i></div><div class="tl h" style="--b:#FEBE2A;--f:#D2418E"><i></i></div></div></div>
-        <div class="carr-row"><div class="mq-track carr-track" data-dir="-1"><div class="tl v" style="--b:#170180;--f:#FEBE2A"><i></i></div><div class="tl v" style="--b:#D2418E;--f:#FFFFFF"><i></i></div><div class="tl v" style="--b:#00BEDF;--f:#D2418E"><i></i></div><div class="tl v" style="--b:#FEBE2A;--f:#FFFFFF"><i></i></div><div class="tl v" style="--b:#D2418E;--f:#00BEDF"><i></i></div><div class="tl v" style="--b:#170180;--f:#FFFFFF"><i></i></div></div></div>
-      </div>
-      <div class="float-zone" aria-hidden="true">
-        <span class="fd" style="left:28%;top:28%;background:var(--ln-navy)"></span>
-        <span class="fd" style="left:39%;top:48%;background:var(--ln-cyan);animation-delay:-2s"></span>
-        <span class="fd" style="left:50%;top:22%;background:var(--ln-pink);animation-delay:-4s"></span>
-        <span class="fd" style="left:61%;top:44%;background:var(--ln-yellow);animation-delay:-6s"></span>
-        <span class="fd" style="left:72%;top:26%;background:var(--ln-cream);animation-delay:-3s"></span>
-        <span class="fd" style="left:82%;top:46%;background:#FFFDF6;box-shadow:inset 0 0 0 1px #eee6d2;animation-delay:-5s"></span>
-      </div>
-    </figure>
-    <!-- 4 · estático -->
-    <figure class="sl"><img class="base" src="assets/cases/lanota/s04-1200.jpg" srcset="assets/cases/lanota/s04-1200.jpg 1200w, assets/cases/lanota/s04-2400.jpg 2400w" sizes="100vw" alt="Pilha de copos La Nota nas três cores da marca" loading="lazy"></figure>
-    <div class="mq mq-pink" aria-hidden="true"><div class="mq-track"><span>Spettacolo di gelato <i>&amp;</i> alma italiana <i>&amp;</i> Mercadão <i>&amp;</i> Liberdade <i>&amp;</i> </span></div></div>
-    <!-- 5 · gif loop 1 + estático -->
-    <figure class="sl" data-gif-left="0" data-gif-width="75.08"><img class="base" src="assets/cases/lanota/s05-1200.jpg" srcset="assets/cases/lanota/s05-1200.jpg 1200w, assets/cases/lanota/s05-2400.jpg 2400w" sizes="100vw" alt="Logotipo La Nota em gelato rosa sobre fundo amarelo e copo azul La Nota no Mercadão" loading="lazy"></figure>
-    <!-- 6 · vídeo 4 drone -->
-    <figure class="sl motion" data-video="video-4-drone"><img class="base" src="assets/cases/lanota/s06-1200.jpg" srcset="assets/cases/lanota/s06-1200.jpg 1200w, assets/cases/lanota/s06-2400.jpg 2400w" sizes="100vw" alt="Quiosque La Nota no Mercadão de São Paulo visto de cima" loading="lazy"></figure>
-    <!-- 7 · estático -->
-    <figure class="sl"><img class="base" src="assets/cases/lanota/s07-1200.jpg" srcset="assets/cases/lanota/s07-1200.jpg 1200w, assets/cases/lanota/s07-2400.jpg 2400w" sizes="100vw" alt="Casquinha gigante La Nota na parede do quiosque e moça segurando duas casquinhas" loading="lazy"></figure>
-    <!-- 8 · vídeo 5 + estático -->
-    <figure class="sl motion" data-video="video-5" data-video-width="68.5"><img class="base" src="assets/cases/lanota/s08-1200.jpg" srcset="assets/cases/lanota/s08-1200.jpg 1200w, assets/cases/lanota/s08-2400.jpg 2400w" sizes="100vw" alt="Painel digital A alma da Itália e copo La Nota na Liberdade" loading="lazy"></figure>
-    <!-- 9 · estático -->
-    <figure class="sl"><img class="base" src="assets/cases/lanota/s09-1200.jpg" srcset="assets/cases/lanota/s09-1200.jpg 1200w, assets/cases/lanota/s09-2400.jpg 2400w" sizes="100vw" alt="Potes de creme de avelã Que La Nota e calda de pistacchio" loading="lazy"></figure>
-    <div class="mq mq-yellow" aria-hidden="true"><div class="mq-track" data-dir="-1"><span>Pistacchio <i>&amp;</i> nocciola <i>&amp;</i> fragola <i>&amp;</i> cioccolato <i>&amp;</i> limone <i>&amp;</i> </span></div></div>
-    <!-- 10 · estático -->
-    <figure class="sl"><img class="base" src="assets/cases/lanota/s10-1200.jpg" srcset="assets/cases/lanota/s10-1200.jpg 1200w, assets/cases/lanota/s10-2400.jpg 2400w" sizes="100vw" alt="Alma italiana no coração de SP: vitrine de gelatos e cliente com copo La Nota" loading="lazy"></figure>
-    <!-- 11 · estático + 2 gifs em loop -->
-    <figure class="sl"><img class="base" src="assets/cases/lanota/s11-1200.jpg" srcset="assets/cases/lanota/s11-1200.jpg 1200w, assets/cases/lanota/s11-2400.jpg 2400w" sizes="100vw" alt="Casquinha com caldas de chocolate e pistacchio e os potes La Nota" loading="lazy">
-      <img class="ov" src="assets/cases/lanota/gif-creme.webp" alt="" aria-hidden="true" loading="lazy" style="left:34.25%;width:34.46%">
-      <img class="ov" src="assets/cases/lanota/gif-pistacchio.webp" alt="" aria-hidden="true" loading="lazy" style="left:68.71%;width:31.29%">
-    </figure>
-    <!-- 12 · vídeo 3 -->
-    <figure class="sl motion" data-video="video-3"><img class="base" src="assets/cases/lanota/s12-1200.jpg" srcset="assets/cases/lanota/s12-1200.jpg 1200w, assets/cases/lanota/s12-2400.jpg 2400w" sizes="100vw" alt="Logotipo La Nota vazado sobre amarelo mostrando o quiosque" loading="lazy"></figure>
-    <!-- 13 · estático -->
-    <figure class="sl"><img class="base" src="assets/cases/lanota/s13-1200.jpg" srcset="assets/cases/lanota/s13-1200.jpg 1200w, assets/cases/lanota/s13-2400.jpg 2400w" sizes="100vw" alt="Logo La Nota marcado no gelato de morango e copo La Nota com café no Mercadão" loading="lazy"></figure>
-    <!-- 14 · vídeo La Nota 2 -->
-    <figure class="sl motion" data-video="video-la-nota-2"><img class="base" src="assets/cases/lanota/s14-1200.jpg" srcset="assets/cases/lanota/s14-1200.jpg 1200w, assets/cases/lanota/s14-2400.jpg 2400w" sizes="100vw" alt="Vitrine de gelatos com o logotipo La Nota" loading="lazy"></figure>
-  </section>
+  <div class="mq mq-yellow" aria-hidden="true"><div class="mq-track" data-dir="-1"><span>Pistacchio <i>&amp;</i> nocciola <i>&amp;</i> fragola <i>&amp;</i> cioccolato <i>&amp;</i> limone <i>&amp;</i> </span></div></div>
 
   <section class="outro wrap">
     <h2>Sua marca pode ser o próximo <span class="amp">spettacolo</span>.</h2>
@@ -253,221 +284,209 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 (function(){
-  var slides = [].slice.call(document.querySelectorAll('.sl'));
-  // embrulha o conteúdo de cada tela para mover imagem + GIFs juntos
-  slides.forEach(function(f){
-    var w = document.createElement('div'); w.className = 'sl-in';
-    while (f.firstChild) w.appendChild(f.firstChild);
-    f.appendChild(w);
-  });
-  // repete o texto das faixas para o loop não ter buraco
-  document.querySelectorAll('.mq-track').forEach(function(t){
-    var s = t.innerHTML; t.innerHTML = s + s + s + s;
-  });
-
+  // faixas: repete o texto para o loop não ter buraco
+  document.querySelectorAll('.mq-track').forEach(function(t){ var s = t.innerHTML; t.innerHTML = s + s + s + s; });
   if (!window.gsap || !window.ScrollTrigger) return;
+  document.body.classList.remove('no-js');
   gsap.registerPlugin(ScrollTrigger);
 
+  var PAL = ['#D2418E', '#FEBE2A', '#00BEDF', '#170180'];
+  var mobile = innerWidth < 761;
+  var R = gsap.utils.random;
+
   // rolagem suave
+  var lenis = null;
   if (window.Lenis) {
-    var lenis = new Lenis({ lerp: .1 });
+    lenis = new Lenis({ lerp: .09, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
   }
 
-  // abertura: título letra por letra
-  var h1 = document.querySelector('.intro h1');
-  var txt = h1.textContent;
-  h1.innerHTML = '<span class="line-mask">' + txt.split('').map(function(c){
-    return c === ' ' ? '<span class="ch">&nbsp;</span>' : '<span class="ch">' + c + '</span>';
-  }).join('') + '</span>';
-  var tl = gsap.timeline({ defaults: { ease: 'expo.out' }, scrollTrigger: { trigger: '.intro', start: 'top 80%' } });
-  tl.from('.intro .ch', { yPercent: 115, rotate: 8, duration: 1.3, stagger: .05 })
-    .from('.intro .small', { y: 16, opacity: 0, duration: .9 }, .1)
-    .from('.intro .tag', { y: 30, opacity: 0, duration: 1.1 }, .45)
-    .from('.intro-grid > div', { x: function(i){ return i % 2 ? 120 : -120; }, opacity: 0, duration: 1.2, stagger: .12 }, .5)
-    .from('.facts span', { x: 60, opacity: 0, duration: .8, stagger: .05 }, .8)
-    .from('.dot-f', { scale: 0, duration: 1.4, stagger: .1, ease: 'elastic.out(1,.5)' }, .5);
+  // bolinhas soltas: cada uma vagueia sem parar, sempre para um ponto novo
+  function wander(el, amp){
+    gsap.to(el, { x: R(-amp, amp), y: R(-amp, amp), scale: R(.85, 1.15), duration: R(3.5, 7), ease: 'sine.inOut',
+      onComplete: function(){ wander(el, amp); } });
+  }
+  function makeBalls(box, spots, colors){
+    return spots.map(function(s, i){
+      var b = document.createElement('span'); b.className = 'ball';
+      var size = mobile ? s[2] * .55 : s[2];
+      b.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + s[0] + '%;top:' + s[1] + '%;background:' + colors[i % colors.length];
+      box.appendChild(b);
+      wander(b, mobile ? 26 : 50);
+      return b;
+    });
+  }
+  // posições pensadas para não cobrir logo nem textos
+  var SPOTS = [[6,24,120],[17,62,70],[27,16,34],[9,80,46],[24,86,22],[72,18,96],[85,44,140],[76,74,54],[92,82,26],[63,84,30],[90,14,40],[34,40,18],[66,46,20]];
 
-  // bolinhas seguem o mouse, cada uma numa profundidade
-  var dots = [].slice.call(document.querySelectorAll('.dot-f'));
-  var movers = dots.map(function(d){ return { x: gsap.quickTo(d, 'x', { duration: 1.2, ease: 'power3' }), y: gsap.quickTo(d, 'y', { duration: 1.2, ease: 'power3' }) }; });
+  // camadas reagem ao mouse (bem de leve)
+  var layers = [];
   window.addEventListener('pointermove', function(e){
     var nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
-    movers.forEach(function(m, k){ var f = 30 + k * 22; m.x(nx * f); m.y(ny * f); });
+    layers.forEach(function(l){ l.x(nx * l.d); l.y(ny * l.d); });
   });
-  gsap.to('.dots', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.intro', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.intro h1', { yPercent: -25, ease: 'none', scrollTrigger: { trigger: '.intro', start: 'top top', end: 'bottom top', scrub: true } });
+  function mouseLayer(el, d){ layers.push({ x: gsap.quickTo(el, 'x', { duration: 1.4, ease: 'power3' }), y: gsap.quickTo(el, 'y', { duration: 1.4, ease: 'power3' }), d: d }); }
 
-  // faixa do vídeo abre de cartão para tela cheia
-  var band = document.querySelector('.band');
-  gsap.fromTo(band, { clipPath: 'inset(8% 14% 8% 14% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
-    scrollTrigger: { trigger: band, start: 'top 95%', end: 'top 25%', scrub: true } });
-  gsap.fromTo('.band video', { scale: 1.25 }, { scale: 1, ease: 'none',
-    scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
-
-  var PAL = ['#D2418E', '#FEBE2A', '#00BEDF', '#170180', '#F7EFDC'];
-  var mobile = innerWidth < 761;
-
-  // telas: nascem pequenas e arredondadas, ampliam até a tela cheia e encolhem saindo
-  slides.forEach(function(f, k){
-    var inner = f.querySelector('.sl-in');
-    var s0 = mobile ? .82 : .56, s2 = mobile ? .9 : .78;
-    var tl = gsap.timeline({ scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: .5 } });
-    var side = k % 2 ? 1 : -1, xin = mobile ? 55 : 60;
-    tl.fromTo(f, { xPercent: side * xin, scale: s0, rotate: side * -6, borderRadius: 60 }, { xPercent: 0, scale: 1, rotate: 0, borderRadius: 0, ease: 'power2.out', duration: .5 })
-      .to(f, { xPercent: side * -18, scale: s2, rotate: side * 3, borderRadius: 40, ease: 'power2.in', duration: .5 });
-    var car = f.classList.contains('sl-carr');
-    var iv0 = car ? { scale: 1.12, yPercent: -3, xPercent: 0 } : { scale: 1.45, yPercent: -5, xPercent: side * -8 };
-    var iv1 = car ? { scale: 1, yPercent: 3, xPercent: 0 } : { scale: 1.18, yPercent: 5, xPercent: 0 };
-    iv1.ease = 'none';
-    iv1.scrollTrigger = { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true };
-    gsap.fromTo(inner, iv0, iv1);
-    // fundo da página troca de cor a cada tela
-    var col = PAL[k % 4];
-    ScrollTrigger.create({ trigger: f, start: 'top 60%', end: 'bottom 60%',
-      onToggle: function(s){ if (s.isActive) gsap.to(document.body, { backgroundColor: col, duration: .7, ease: 'power2.out', overwrite: 'auto' }); } });
-  });
-  // volta ao preto na abertura e no fecho
-  ScrollTrigger.create({ trigger: '.slides', start: 'top 60%', end: 'bottom 60%',
-    onLeave: function(){ gsap.to(document.body, { backgroundColor: '#000', duration: .7 }); },
-    onLeaveBack: function(){ gsap.to(document.body, { backgroundColor: '#000', duration: .7 }); } });
-
-  // capa: fundo e logo trocam de cor, logo entra girando e amplia ao rolar
-  var cover = document.querySelector('.cover'), cLogo = document.querySelector('.cover-logo'), cI = cLogo.querySelector('i');
-  var CC = [['#FEBE2A','#D2418E'],['#D2418E','#FCF8EC'],['#00BEDF','#170180'],['#170180','#FEBE2A'],['#FCF8EC','#D2418E'],['#D2418E','#00BEDF'],['#00BEDF','#FCF8EC'],['#170180','#D2418E']];
-  var cText = { '#FEBE2A':'#170180', '#D2418E':'#FCF8EC', '#00BEDF':'#170180', '#170180':'#FCF8EC', '#FCF8EC':'#170180' };
-  for (var q = 0; q < (mobile ? 9 : 16); q++) {
-    var cd = document.createElement('span'); cd.className = 'cdot';
-    var cs = (mobile ? 14 : 18) + Math.random() * (mobile ? 50 : 90);
-    cd.style.cssText = 'width:' + cs + 'px;height:' + cs + 'px;left:' + (q % 2 ? 66 + Math.random() * 30 : Math.random() * 28) + '%;top:' + (8 + Math.random() * 80) + '%;background:' + PAL[q % 4];
-    cover.appendChild(cd);
+  /* ---------- CAPA: logo em pé, fundo e logo trocam de cor com a rolagem ---------- */
+  var cover = document.querySelector('.cover'), cI = document.querySelector('.cover-logo i');
+  var CC = [['#FEBE2A','#D2418E','#170180'],['#D2418E','#FCF8EC','#FCF8EC'],['#00BEDF','#170180','#170180'],['#170180','#FEBE2A','#FCF8EC'],['#FCF8EC','#D2418E','#170180']];
+  var steps = document.createElement('div'); steps.className = 'cover-steps';
+  CC.forEach(function(){ steps.appendChild(document.createElement('span')); });
+  document.querySelector('.cover-scroll').appendChild(steps);
+  var cBalls = makeBalls(document.querySelector('.cover-balls'), SPOTS, PAL);
+  mouseLayer(document.querySelector('.cover-balls'), mobile ? 0 : 40);
+  mouseLayer(document.querySelector('.cover-logo'), mobile ? 0 : -14);
+  var cStep = -1;
+  function coverColor(n){
+    if (n === cStep) return; cStep = n;
+    var c = CC[n];
+    cover.style.backgroundColor = c[0]; cI.style.backgroundColor = c[1]; cover.style.color = c[2];
+    var pal = PAL.filter(function(p){ return p !== c[0]; });
+    cBalls.forEach(function(b, i){ gsap.to(b, { backgroundColor: pal[(i + n) % pal.length], duration: .8, overwrite: false }); });
+    steps.querySelectorAll('span').forEach(function(s, i){ s.classList.toggle('on', i === n); });
+    gsap.fromTo('.cover-logo', { scale: .94 }, { scale: 1, duration: .9, ease: 'elastic.out(1,.55)', overwrite: 'auto' });
   }
-  var cdots = cover.querySelectorAll('.cdot');
-  var ci = 0;
-  function coverColor(){
-    var c = CC[ci % CC.length]; ci++;
-    cover.style.backgroundColor = c[0]; cover.style.color = cText[c[0]]; cI.style.backgroundColor = c[1];
-    cdots.forEach(function(d, n){ d.style.background = PAL[(n + ci) % 4] === c[0] ? PAL[(n + ci + 1) % 4] : PAL[(n + ci) % 4]; });
-    gsap.fromTo(cLogo, { scale: .9 }, { scale: 1, duration: .8, ease: 'back.out(3)', overwrite: 'auto' });
-  }
+  coverColor(0);
   gsap.timeline()
-    .fromTo(cover, { clipPath: 'circle(0% at 50% 55%)' }, { clipPath: 'circle(150% at 50% 55%)', duration: 1.4, ease: 'expo.inOut' })
-    .from(cLogo, { scale: 0, rotate: -200, duration: 1.4, ease: 'back.out(1.6)' }, .5)
-    .from(cdots, { scale: 0, duration: 1, stagger: .04, ease: 'back.out(3)' }, .9)
-    .from('.cover-top > *, .cover-meta > *', { y: 40, opacity: 0, duration: .9, stagger: .08, ease: 'expo.out' }, 1)
-    .add(function(){ setInterval(coverColor, 1500); });
-  cdots.forEach(function(d){
-    gsap.to(d, { x: 'random(-60,60)', y: 'random(-60,60)', duration: 'random(2.5,5)', ease: 'sine.inOut', yoyo: true, repeat: -1 });
-  });
-  gsap.to('.cover-logo i', { rotate: 4, duration: 2.2, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-  var ctl = gsap.timeline({ scrollTrigger: { trigger: cover, start: 'top top', end: 'bottom top', scrub: true } });
-  ctl.to(cLogo, { yPercent: 40, scale: mobile ? 1.8 : 2.4, rotate: 12, ease: 'none' }, 0)
-     .to(cdots, { y: function(){ return gsap.utils.random(-400, -100); }, ease: 'none' }, 0)
-     .to('.cover-top, .cover-meta', { opacity: 0, ease: 'none', duration: .4 }, 0);
-  // celular: o logo da capa reage à inclinação do aparelho
-  if (mobile && window.DeviceOrientationEvent) {
-    var tx = gsap.quickTo(cI, 'x', { duration: .8 }), ty = gsap.quickTo(cI, 'y', { duration: .8 });
-    window.addEventListener('deviceorientation', function(e){ if (e.gamma == null) return; tx(Math.max(-30, Math.min(30, e.gamma)) ); ty(Math.max(-30, Math.min(30, e.beta - 45))); });
-  }
+    .from('.cover-logo', { scale: .6, opacity: 0, y: 40, duration: 1.4, ease: 'expo.out' })
+    .from(cBalls, { scale: 0, duration: 1.2, stagger: .05, ease: 'back.out(2.5)' }, .2)
+    .from('.cover-ui .cover-row > *', { y: 24, opacity: 0, duration: 1, stagger: .07, ease: 'expo.out' }, .4);
+  ScrollTrigger.create({ trigger: cover, start: 'top top', end: mobile ? '+=140%' : '+=180%', pin: true, pinSpacing: true,
+    onUpdate: function(s){ coverColor(Math.min(CC.length - 1, Math.floor(s.progress * CC.length * .999))); } });
+  gsap.to('.cover-balls', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: cover, start: 'top top', end: mobile ? '+=140%' : '+=180%', scrub: 1 } });
 
-  // momento spettacolo: letras pulam com cores, a palavra amplia e o fundo troca
+  /* ---------- ABERTURA ---------- */
+  var h1 = document.querySelector('.intro h1');
+  h1.innerHTML = '<span class="line-mask">' + h1.textContent.split('').map(function(c){
+    return c === ' ' ? '<span class="ch">&nbsp;</span>' : '<span class="ch">' + c + '</span>';
+  }).join('') + '</span>';
+  gsap.timeline({ defaults: { ease: 'expo.out' }, scrollTrigger: { trigger: '.intro', start: 'top 78%' } })
+    .from('.intro .ch', { yPercent: 115, duration: 1.2, stagger: .045 })
+    .from('.intro .small', { y: 16, opacity: 0, duration: .9 }, .05)
+    .from('.intro .tag', { y: 30, opacity: 0, duration: 1.1 }, .35)
+    .from('.intro-grid > div', { y: 50, opacity: 0, duration: 1.2, stagger: .1 }, .45)
+    .from('.facts span', { y: 20, opacity: 0, duration: .8, stagger: .04 }, .7)
+    .add(function(){
+      gsap.to('.intro .ch', { keyframes: { color: ['#D2418E', '#FEBE2A', '#00BEDF', '#FFFFFF'] }, duration: 4, ease: 'none', repeat: -1, stagger: { each: .22, repeat: -1 } });
+    });
+
+  /* ---------- SPETTACOLO: letras pulam, fundo troca, letras se espalham ---------- */
   var bw = document.querySelector('.bw');
   bw.innerHTML = bw.textContent.split('').map(function(c){ return '<span class="bc">' + c + '</span>'; }).join('');
   var boom = document.querySelector('.boom');
-  for (var d = 0; d < 14; d++) {
-    var dot = document.createElement('span'); dot.className = 'boom-dot';
-    var sz = 20 + Math.random() * 110;
-    dot.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;left:' + (Math.random() * 100) + '%;top:' + (Math.random() * 100) + '%;background:' + PAL[d % PAL.length];
-    boom.appendChild(dot);
-  }
-  var btl = gsap.timeline({ scrollTrigger: { trigger: boom, start: 'top top', end: mobile ? '+=160%' : '+=260%', scrub: .6, pin: true } });
-  btl.from('.boom .bc', { yPercent: 120, scale: .2, rotate: function(i){ return i % 2 ? 25 : -25; }, opacity: 0, stagger: .04, duration: .5, ease: 'back.out(2)' })
-     .from('.boom small', { opacity: 0, y: 30, duration: .3 }, '<.3')
-     .from('.boom-dot', { scale: 0, stagger: .02, duration: .4, ease: 'back.out(3)' }, 0)
-     .to(boom, { backgroundColor: '#FEBE2A', color: '#170180', duration: .4 }, '+=.1')
-     .to('.boom-dot', { x: function(){ return gsap.utils.random(-300, 300); }, y: function(){ return gsap.utils.random(-300, 300); }, scale: function(){ return gsap.utils.random(.5, 2.5); }, duration: .8 }, '<')
-     .to(boom, { backgroundColor: '#00BEDF', color: '#FCF8EC', duration: .4 })
-     .to('.boom-word', { scale: mobile ? 14 : 22, duration: 1.2, ease: 'power3.in' }, '<')
-     .to(boom, { backgroundColor: '#170180', duration: .4 }, '-=.5')
-     .to('.boom-dot', { scale: 0, duration: .4 }, '<')
-     .to('.boom-word', { opacity: 0, duration: .25 }, '-=.25');
+  var bBalls = makeBalls(document.querySelector('.boom-balls'), SPOTS.slice(0, 11), ['#FEBE2A', '#00BEDF', '#170180', '#FCF8EC']);
+  var btl = gsap.timeline({ scrollTrigger: { trigger: boom, start: 'top top', end: mobile ? '+=150%' : '+=200%', scrub: 1, pin: true } });
+  btl.from('.boom .bc', { yPercent: 130, opacity: 0, rotate: function(i){ return i % 2 ? 18 : -18; }, stagger: .05, duration: .6, ease: 'back.out(2)' })
+     .from('.boom small', { opacity: 0, y: 30, duration: .4 }, '-=.3')
+     .to(boom, { backgroundColor: '#FEBE2A', color: '#170180', duration: .5 }, '+=.2')
+     .to(boom, { backgroundColor: '#00BEDF', color: '#FCF8EC', duration: .5 }, '+=.2')
+     .to(boom, { backgroundColor: '#170180', color: '#FEBE2A', duration: .5 }, '+=.2')
+     .to('.boom .bc', { x: function(){ return R(-500, 500); }, y: function(){ return R(-400, 400); }, rotate: function(){ return R(-90, 90); }, opacity: 0, duration: 1, stagger: .02, ease: 'power2.in' }, '+=.2')
+     .to('.boom small', { opacity: 0, y: 60, duration: .5 }, '<');
 
-  // letras da abertura ficam trocando de cor
-  tl.add(function(){
-    gsap.to('.intro .ch', { keyframes: { color: ['#D2418E', '#FEBE2A', '#00BEDF', '#FFFFFF'] }, duration: 3.2, ease: 'none', repeat: -1, stagger: { each: .18, repeat: -1 } });
-    gsap.to('.dot-f', { scale: 1.25, duration: .9, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: .2 });
+  /* ---------- VÍDEO: cresce suave ---------- */
+  gsap.fromTo('.band', { scale: .82, borderRadius: 28 }, { scale: 1, borderRadius: 0, ease: 'none',
+    scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'center center', scrub: 1 } });
+
+  /* ---------- APRESENTAÇÃO: cada tela entra, centraliza e dá lugar à próxima ---------- */
+  var deck = document.querySelector('.deck'), pin = document.querySelector('.deck-pin');
+  var slides = gsap.utils.toArray('.stage .sl');
+  var N = slides.length;
+  var BG = ['#D2418E','#FEBE2A','#00BEDF','#170180','#D2418E','#FEBE2A','#00BEDF','#170180','#D2418E','#FEBE2A','#00BEDF','#170180','#D2418E','#FEBE2A'];
+  slides.forEach(function(f){ var w = document.createElement('div'); w.className = 'sl-in'; while (f.firstChild) w.appendChild(f.firstChild); f.appendChild(w); });
+  // direções de entrada: direita, baixo, esquerda, baixo...
+  var offY = function(){ return innerHeight * .95; };
+  var FROM = [{ xPercent: 115, rotate: 5 }, { y: offY, rotate: -3 }, { xPercent: -115, rotate: -5 }, { y: offY, rotate: 3 }];
+  slides.forEach(function(f, i){ if (i) gsap.set(f, Object.assign({ scale: .85 }, FROM[(i - 1) % 4])); });
+  deck.style.backgroundColor = BG[0];
+  var dtl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
+  for (var i = 1; i < N; i++) {
+    var at = i - 1;
+    dtl.to(slides[i], { xPercent: 0, y: 0, rotate: 0, scale: 1, duration: .62 }, at + .19)
+       .to(slides[i - 1], { scale: .8, opacity: 0, yPercent: -6, duration: .62 }, at + .19)
+       .to(deck, { backgroundColor: BG[i], duration: .26, ease: 'none' }, at + .37)
+       .to(slides[i].querySelector('.sl-in'), { keyframes: { scale: [1.15, 1] }, duration: .62 }, at + .19);
+  }
+  dtl.to({}, { duration: .19 }); // pausa final na última tela
+  var cn = document.querySelector('.cn');
+  var pipsBox = document.querySelector('.pips');
+  var pips = slides.map(function(_, k){
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Ir para a tela ' + (k + 1));
+    b.innerHTML = '<i></i>'; pipsBox.appendChild(b); return b;
   });
-
-  // cursor que troca de cor e cresce nas imagens
-  var cur = document.querySelector('.cur');
-  if (matchMedia('(pointer:fine)').matches) {
-    var cx = gsap.quickTo(cur, 'x', { duration: .35, ease: 'power3' }), cy = gsap.quickTo(cur, 'y', { duration: .35, ease: 'power3' });
-    window.addEventListener('pointermove', function(e){ cx(e.clientX); cy(e.clientY); });
-    gsap.to(cur, { keyframes: { backgroundColor: PAL }, duration: 4, repeat: -1, ease: 'none' });
-    document.querySelectorAll('.sl, .band, a, .boom').forEach(function(el){
-      el.addEventListener('pointerenter', function(){ gsap.to(cur, { scale: el.tagName === 'A' ? 2.2 : 3.4, duration: .4, ease: 'back.out(3)' }); });
-      el.addEventListener('pointerleave', function(){ gsap.to(cur, { scale: 1, duration: .3 }); });
-    });
+  var cur = -1, carOn = false;
+  function setActive(k){
+    if (k === cur) return; cur = k;
+    cn.textContent = (k < 9 ? '0' : '') + (k + 1);
+    pips.forEach(function(p, j){ p.classList.toggle('on', j === k); });
+    carOn = slides[k].classList.contains('sl-carr');
   }
+  setActive(0);
+  var per = mobile ? 70 : 95;
+  var dst = ScrollTrigger.create({ trigger: deck, start: 'top top', end: '+=' + (N - 1) * per + '%', pin: pin, scrub: 1, animation: dtl, invalidateOnRefresh: true,
+    onUpdate: function(s){ setActive(Math.max(0, Math.min(N - 1, Math.floor(s.progress * (N - 1) + .5)))); } });
+  pips.forEach(function(p, k){
+    p.addEventListener('click', function(){
+      var y = dst.start + (dst.end - dst.start) * k / (N - 1);
+      if (lenis) lenis.scrollTo(y, { duration: 1.4 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+  });
+  var dBalls = makeBalls(document.querySelector('.deck-balls'), SPOTS, ['#FCF8EC', '#FEBE2A', '#00BEDF', '#D2418E', '#170180']);
+  dBalls.forEach(function(b){ b.style.opacity = '.85'; });
+  mouseLayer(document.querySelector('.stage'), mobile ? 0 : 16);
+  mouseLayer(document.querySelector('.deck-balls'), mobile ? 0 : -50);
 
-  // faixas trocam de cor de fundo
-  gsap.to('.mq-pink', { keyframes: { backgroundColor: ['#D2418E', '#00BEDF', '#170180', '#D2418E'] }, duration: 6, repeat: -1, ease: 'none' });
-  gsap.to('.mq-yellow', { keyframes: { backgroundColor: ['#FEBE2A', '#D2418E', '#00BEDF', '#FEBE2A'] }, duration: 6, repeat: -1, ease: 'none' });
-
-  // bolinhas da tela 3 entram pulando
-  gsap.from('.sl-carr .fd', { scale: 0, y: 60, duration: 1.2, stagger: .09, ease: 'back.out(2.2)',
-    scrollTrigger: { trigger: '.sl-carr', start: 'top 55%' } });
-
-  // carrossel: as cores dos quadrados giram em onda e o logo dá um pulo a cada troca
+  /* ---------- CARROSSEL (tela 3) ---------- */
   var COMBOS = [['#FEBE2A','#170180'],['#00BEDF','#FFFFFF'],['#D2418E','#FEBE2A'],['#170180','#D2418E'],['#00BEDF','#170180'],['#FEBE2A','#D2418E'],
                 ['#170180','#FEBE2A'],['#D2418E','#FFFFFF'],['#00BEDF','#D2418E'],['#FEBE2A','#FFFFFF'],['#D2418E','#00BEDF'],['#170180','#FFFFFF']];
   var carRows = [].slice.call(document.querySelectorAll('.sl-carr .carr-track'));
-  var step = 0, carOn = false;
-  ScrollTrigger.create({ trigger: '.sl-carr', start: 'top bottom', end: 'bottom top', onToggle: function(s){ carOn = s.isActive; } });
+  var stepC = 0;
   setInterval(function(){
     if (!carOn) return;
-    step++;
+    stepC++;
     carRows.forEach(function(r, ri){
-      var tiles = r.querySelectorAll('.tl');
-      tiles.forEach(function(t, i){
-        var c = COMBOS[(i + ri * 6 + step) % COMBOS.length];
-        t.style.transitionDelay = (i % 12) * .05 + 's';
-        t.querySelector('i').style.transitionDelay = (i % 12) * .05 + 's';
+      r.querySelectorAll('.tl').forEach(function(t, k){
+        var c = COMBOS[(k + ri * 6 + stepC) % COMBOS.length], d = (k % 12) * .05 + 's';
+        t.style.transitionDelay = d; t.querySelector('i').style.transitionDelay = d;
         t.style.setProperty('--b', c[0]); t.style.setProperty('--f', c[1]);
       });
-      gsap.fromTo(r.querySelectorAll('.tl i'), { scale: .72, rotate: -6 }, { scale: 1, rotate: 0, duration: .9, ease: 'back.out(3)', stagger: { each: .05 }, overwrite: true });
+      gsap.fromTo(r.querySelectorAll('.tl i'), { scale: .75 }, { scale: 1, duration: .9, ease: 'back.out(3)', stagger: .05, overwrite: true });
     });
   }, 1700);
+  document.querySelectorAll('.sl-carr .fd').forEach(function(b){ wander(b, mobile ? 10 : 24); });
 
-  // faixas de texto: andam sozinhas e aceleram com a rolagem
-  var tracks = [].slice.call(document.querySelectorAll('.mq-track')).map(function(t){
+  /* ---------- FAIXAS: correm e aceleram com a rolagem ---------- */
+  var tracks = gsap.utils.toArray('.mq-track').map(function(t){
     var dir = +(t.getAttribute('data-dir') || 1);
-    var tw = gsap.fromTo(t, { xPercent: dir > 0 ? 0 : -25 }, { xPercent: dir > 0 ? -25 : 0, duration: 16, ease: 'none', repeat: -1 });
-    return tw;
+    return gsap.fromTo(t, { xPercent: dir > 0 ? 0 : -25 }, { xPercent: dir > 0 ? -25 : 0, duration: 18, ease: 'none', repeat: -1 });
   });
-  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function(self){
-    var v = Math.min(Math.abs(self.getVelocity()) / 300, 6);
-    tracks.forEach(function(tw){ gsap.to(tw, { timeScale: 1 + v, duration: .3, overwrite: true }); gsap.to(tw, { timeScale: 1, duration: 1.2, delay: .3 }); });
-    gsap.set('.prog', { scaleX: self.progress });
+  var boost = 0;
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function(s){
+    boost = Math.min(Math.abs(s.getVelocity()) / 400, 5);
+    gsap.set('.prog', { scaleX: s.progress });
   } });
-  gsap.utils.toArray('.mq').forEach(function(m){
-    gsap.from(m, { rotate: m.classList.contains('mq-pink') ? -3 : 3, scaleX: 1.08, ease: 'none',
-      scrollTrigger: { trigger: m, start: 'top bottom', end: 'bottom 40%', scrub: true } });
+  gsap.ticker.add(function(){
+    boost *= .93;
+    tracks.forEach(function(tw){ tw.timeScale(1 + boost); });
   });
 
-  // contador de telas
-  var cn = document.querySelector('.cn'), count = document.querySelector('.count');
-  slides.forEach(function(f, k){
-    ScrollTrigger.create({ trigger: f, start: 'top 55%', end: 'bottom 55%',
-      onToggle: function(s){ if (s.isActive) cn.textContent = (k < 9 ? '0' : '') + (k + 1); } });
-  });
-  ScrollTrigger.create({ trigger: '.slides', start: 'top 60%', end: 'bottom 40%', onToggle: function(s){ count.classList.toggle('on', s.isActive); } });
+  /* ---------- CURSOR ---------- */
+  var cursor = document.querySelector('.cur');
+  if (matchMedia('(pointer:fine)').matches) {
+    var cx = gsap.quickTo(cursor, 'x', { duration: .3, ease: 'power3' }), cy = gsap.quickTo(cursor, 'y', { duration: .3, ease: 'power3' });
+    window.addEventListener('pointermove', function(e){ cx(e.clientX); cy(e.clientY); });
+    gsap.to(cursor, { keyframes: { backgroundColor: ['#D2418E','#FEBE2A','#00BEDF','#170180','#D2418E'] }, duration: 5, repeat: -1, ease: 'none' });
+    document.querySelectorAll('.stage, .band, a, button').forEach(function(el){
+      el.addEventListener('pointerenter', function(){ gsap.to(cursor, { scale: el.matches('a, button') ? 2 : 3, duration: .4, ease: 'back.out(3)' }); });
+      el.addEventListener('pointerleave', function(){ gsap.to(cursor, { scale: 1, duration: .3 }); });
+    });
+  }
 
-  // fecho
-  gsap.from('.outro h2', { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.outro', start: 'top 75%' } });
-  gsap.from('.outro-row > *', { y: 30, opacity: 0, duration: 1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.outro-row', start: 'top 90%' } });
+  /* ---------- FECHO ---------- */
+  gsap.from('.outro h2', { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.outro', start: 'top 78%' } });
+  gsap.from('.outro-row > *', { y: 30, opacity: 0, duration: 1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.outro-row', start: 'top 92%' } });
 
   window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
 })();
