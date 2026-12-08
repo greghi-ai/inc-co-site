@@ -59,24 +59,37 @@ a{color:inherit}
 /* Sequência de telas 16:9 */
 .slides{display:grid;gap:0}
 .sl{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;background:var(--ink-2)}
-.sl > img.base{width:100%;height:100%;object-fit:cover;transform:scale(1.06);opacity:0;transition:transform 1.4s var(--ease),opacity 1s var(--ease)}
-.sl.in > img.base{transform:scale(1);opacity:1}
+.sl-in{position:absolute;inset:0;will-change:transform}
+.sl img.base{width:100%;height:100%;object-fit:cover}
 /* telas que vão virar vídeo: enquanto o arquivo não chega, um zoom lento dá vida ao still */
-.sl.motion.in > img.base{animation:kb 18s ease-in-out infinite alternate;transition:opacity 1s var(--ease)}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
-.sl .ov{position:absolute;top:0;bottom:0;height:100%;object-fit:cover;opacity:0;transition:opacity 1s var(--ease) .3s}
-.sl.in .ov{opacity:1}
+.sl.motion img.base{animation:kb 16s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.sl .ov{position:absolute;top:0;bottom:0;height:100%;object-fit:cover}
 .sl video{position:absolute;top:0;bottom:0;height:100%;object-fit:cover}
 
 /* Tela 3: grade de logos com os elementos flutuando na paleta */
 .sl-grid{background:var(--ln-cream-2)}
-.sl-grid > img.base{position:absolute;top:0;left:0;height:auto;aspect-ratio:2400/864;object-fit:cover}
+.sl-grid img.base{position:absolute;top:0;left:0;height:auto;aspect-ratio:2400/864;object-fit:cover}
 .sl-grid .float-zone{position:absolute;left:0;right:0;top:64%;bottom:0}
 .sl-grid .fd{position:absolute;width:clamp(28px,5.2vw,100px);aspect-ratio:1;border-radius:50%;animation:drift 9s ease-in-out infinite alternate}
 @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(2vw,-1.6vw,0) scale(1.06)}100%{transform:translate3d(-1.4vw,1vw,0) scale(.96)}}
 
 .band{margin:0;aspect-ratio:1920/720;overflow:hidden;background:#9aab3a}
 .band video{width:100%;height:100%;object-fit:cover;display:block}
+/* Faixas com texto correndo */
+.mq{overflow:hidden;white-space:nowrap;padding:clamp(14px,2vw,26px) 0;font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(2rem,6vw,5.6rem);line-height:1}
+.mq-track{display:inline-flex;will-change:transform}
+.mq-track span{padding-right:.5em}
+.mq-track i{font-family:var(--f-serif);font-style:italic;font-weight:400;text-transform:none}
+.mq-pink{background:var(--ln-pink);color:var(--ln-cream-2)}
+.mq-yellow{background:var(--ln-yellow);color:var(--ln-navy)}
+/* Barra de progresso e contador */
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:30;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--ln-pink),var(--ln-yellow),var(--ln-cyan))}
+.count{position:fixed;left:var(--pad-x);bottom:20px;z-index:30;font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.1em;color:#fff;mix-blend-mode:difference;opacity:0;transition:opacity .4s}
+.count.on{opacity:1}
+/* Título por letra */
+.ch{display:inline-block;will-change:transform}
+.line-mask{display:block;overflow:hidden;padding-bottom:.04em}
 /* Fecho */
 .outro{display:grid;gap:28px;padding-top:clamp(64px,10vw,140px);padding-bottom:clamp(48px,8vw,100px)}
 .outro h2{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,8vw,7.5rem);line-height:.9;margin:0}
@@ -86,11 +99,13 @@ a{color:inherit}
 .next{font-family:var(--f-display);font-weight:800;text-transform:uppercase;text-decoration:none;font-size:clamp(1.2rem,2.4vw,2rem)}
 .next span{display:block;font-family:var(--f-body);font-weight:400;text-transform:none;font-size:13px;color:var(--mute)}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;padding-bottom:28px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
-@media (prefers-reduced-motion:reduce){.sl.motion.in > img.base,.dot-f,.sl-grid .fd{animation:none}}
+@media (prefers-reduced-motion:reduce){.sl.motion img.base,.dot-f,.sl-grid .fd{animation:none}}
 </style>
 </head>
 <body>
 
+<div class="prog" aria-hidden="true"></div>
+<div class="count" aria-hidden="true"><span class="cn">01</span> / 14</div>
 <header class="nav wrap">
   <a class="brand" href="index.html" aria-label="Inc&amp;Co, voltar ao início"><svg class="brand-logo" viewBox="1315.37 830.95 472.10 105.16" role="img" aria-label="Inc&amp;Co"><g fill="currentColor"><path d="M 1315.36 832.98 L 1337.67 832.98 L 1337.67 934.37 L 1315.36 934.37 Z M 1315.36 832.98"/><path d="M 1345.70 856.73 L 1367.72 856.73 L 1367.72 867.74 C 1372.79 861.22 1379.31 855.28 1390.46 855.28 C 1407.12 855.28 1416.82 866.29 1416.82 884.11 L 1416.82 934.37 L 1394.81 934.37 L 1394.81 891.06 C 1394.81 880.63 1389.88 875.27 1381.48 875.27 C 1373.08 875.27 1367.72 880.63 1367.72 891.06 L 1367.72 934.37 L 1345.70 934.37 Z M 1345.70 856.73"/><path d="M 1423.49 895.99 L 1423.49 895.70 C 1423.49 873.53 1440.43 855.28 1464.19 855.28 C 1478.82 855.28 1487.94 860.21 1495.19 868.32 L 1481.71 882.81 C 1476.79 877.59 1471.87 874.26 1464.04 874.26 C 1453.03 874.26 1445.21 883.96 1445.21 895.41 L 1445.21 895.70 C 1445.21 907.57 1452.89 917.14 1464.91 917.14 C 1472.30 917.14 1477.37 913.95 1482.73 908.88 L 1495.62 921.91 C 1488.09 930.17 1479.40 936.11 1463.90 936.11 C 1440.58 936.11 1423.49 918.15 1423.49 895.99"/><path class="lamp" d="M 1561.89 854.71 L 1561.89 854.41 C 1561.89 846.30 1555.81 840.37 1547.55 840.37 C 1538.43 840.37 1532.20 846.74 1532.20 855 L 1532.20 855.28 C 1532.20 861.22 1534.66 865.71 1542.34 873.97 C 1555.23 869.62 1561.89 863.40 1561.89 854.71 M 1564.94 912.64 L 1537.85 884.69 C 1524.38 889.61 1518.44 897.87 1518.44 906.42 L 1518.44 906.71 C 1518.44 917.57 1527.13 925.83 1539.59 925.83 C 1549.15 925.83 1557.55 920.75 1564.94 912.64 M 1571.89 919.74 C 1562.62 929.74 1551.90 935.53 1538.72 935.53 C 1520.47 935.53 1506.85 924.08 1506.85 907.14 L 1506.85 906.85 C 1506.85 893.38 1515.83 883.67 1531.33 877.59 C 1524.38 869.48 1521.19 863.25 1521.19 855.28 L 1521.19 855 C 1521.19 841.67 1531.91 830.95 1547.99 830.95 C 1562.18 830.95 1572.61 841.23 1572.61 853.83 L 1572.61 854.12 C 1572.61 867.02 1563.49 875.27 1548.71 880.49 L 1571.89 904.10 C 1576.38 897.58 1580.44 889.90 1584.06 881.50 L 1593.47 885.85 C 1588.98 895.41 1584.35 904.10 1578.84 911.34 L 1596.51 929.44 L 1587.82 936.11 Z M 1571.89 919.74"/><path d="M 1608.28 883.96 L 1608.28 883.67 C 1608.28 854.85 1630.01 831.24 1661.15 831.24 C 1680.27 831.24 1691.71 837.61 1701.13 846.88 L 1686.94 863.25 C 1679.12 856.15 1671.15 851.81 1661.01 851.81 C 1643.92 851.81 1631.60 866.00 1631.60 883.39 L 1631.60 883.67 C 1631.60 901.06 1643.63 915.54 1661.01 915.54 C 1672.60 915.54 1679.69 910.91 1687.66 903.66 L 1701.85 918.00 C 1691.42 929.16 1679.84 936.11 1660.28 936.11 C 1630.44 936.11 1608.28 913.08 1608.28 883.96"/><path d="M 1765.73 895.99 L 1765.73 895.70 C 1765.73 884.25 1757.48 874.26 1745.31 874.26 C 1732.71 874.26 1725.18 883.96 1725.18 895.41 L 1725.18 895.70 C 1725.18 907.14 1733.43 917.14 1745.60 917.14 C 1758.20 917.14 1765.73 907.43 1765.73 895.99 M 1703.45 895.99 L 1703.45 895.70 C 1703.45 873.39 1721.41 855.28 1745.60 855.28 C 1769.65 855.28 1787.46 873.10 1787.46 895.41 L 1787.46 895.70 C 1787.46 918.00 1769.50 936.11 1745.31 936.11 C 1721.27 936.11 1703.45 918.29 1703.45 895.99"/></g></svg></a>
   <div class="nav-right">
@@ -147,6 +162,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     </figure>
     <!-- 4 · estático -->
     <figure class="sl"><img class="base" src="assets/cases/lanota/s04-1200.jpg" srcset="assets/cases/lanota/s04-1200.jpg 1200w, assets/cases/lanota/s04-2400.jpg 2400w" sizes="100vw" alt="Pilha de copos La Nota nas três cores da marca" loading="lazy"></figure>
+    <div class="mq mq-pink" aria-hidden="true"><div class="mq-track"><span>Spettacolo di gelato <i>&amp;</i> alma italiana <i>&amp;</i> Mercadão <i>&amp;</i> Liberdade <i>&amp;</i> </span></div></div>
     <!-- 5 · gif loop 1 + estático -->
     <figure class="sl" data-gif-left="0" data-gif-width="75.08"><img class="base" src="assets/cases/lanota/s05-1200.jpg" srcset="assets/cases/lanota/s05-1200.jpg 1200w, assets/cases/lanota/s05-2400.jpg 2400w" sizes="100vw" alt="Logotipo La Nota em gelato rosa sobre fundo amarelo e copo azul La Nota no Mercadão" loading="lazy"></figure>
     <!-- 6 · vídeo 4 drone -->
@@ -157,6 +173,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     <figure class="sl motion" data-video="video-5" data-video-width="68.5"><img class="base" src="assets/cases/lanota/s08-1200.jpg" srcset="assets/cases/lanota/s08-1200.jpg 1200w, assets/cases/lanota/s08-2400.jpg 2400w" sizes="100vw" alt="Painel digital A alma da Itália e copo La Nota na Liberdade" loading="lazy"></figure>
     <!-- 9 · estático -->
     <figure class="sl"><img class="base" src="assets/cases/lanota/s09-1200.jpg" srcset="assets/cases/lanota/s09-1200.jpg 1200w, assets/cases/lanota/s09-2400.jpg 2400w" sizes="100vw" alt="Potes de creme de avelã Que La Nota e calda de pistacchio" loading="lazy"></figure>
+    <div class="mq mq-yellow" aria-hidden="true"><div class="mq-track" data-dir="-1"><span>Pistacchio <i>&amp;</i> nocciola <i>&amp;</i> fragola <i>&amp;</i> cioccolato <i>&amp;</i> limone <i>&amp;</i> </span></div></div>
     <!-- 10 · estático -->
     <figure class="sl"><img class="base" src="assets/cases/lanota/s10-1200.jpg" srcset="assets/cases/lanota/s10-1200.jpg 1200w, assets/cases/lanota/s10-2400.jpg 2400w" sizes="100vw" alt="Alma italiana no coração de SP: vitrine de gelatos e cliente com copo La Nota" loading="lazy"></figure>
     <!-- 11 · estático + 2 gifs em loop -->
@@ -183,14 +200,114 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 
 <footer class="wrap"><span>© 2026 Inc&amp;Co. Todos os direitos reservados.</span><span>Strategic marketing for brands</span></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 (function(){
-  var els = document.querySelectorAll('.sl');
-  if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('in'); }); return; }
-  var io = new IntersectionObserver(function(en){
-    en.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: .05 });
-  els.forEach(function(e){ io.observe(e); });
+  var slides = [].slice.call(document.querySelectorAll('.sl'));
+  // embrulha o conteúdo de cada tela para mover imagem + GIFs juntos
+  slides.forEach(function(f){
+    var w = document.createElement('div'); w.className = 'sl-in';
+    while (f.firstChild) w.appendChild(f.firstChild);
+    f.appendChild(w);
+  });
+  // repete o texto das faixas para o loop não ter buraco
+  document.querySelectorAll('.mq-track').forEach(function(t){
+    var s = t.innerHTML; t.innerHTML = s + s + s + s;
+  });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!window.gsap || !window.ScrollTrigger || reduce) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  // rolagem suave
+  if (window.Lenis) {
+    var lenis = new Lenis({ lerp: .1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // abertura: título letra por letra
+  var h1 = document.querySelector('.intro h1');
+  var txt = h1.textContent;
+  h1.innerHTML = '<span class="line-mask">' + txt.split('').map(function(c){
+    return c === ' ' ? '<span class="ch">&nbsp;</span>' : '<span class="ch">' + c + '</span>';
+  }).join('') + '</span>';
+  var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  tl.from('.intro .ch', { yPercent: 115, rotate: 8, duration: 1.3, stagger: .05 })
+    .from('.intro .small', { y: 16, opacity: 0, duration: .9 }, .1)
+    .from('.intro .tag', { y: 30, opacity: 0, duration: 1.1 }, .45)
+    .from('.intro-grid > div', { y: 40, opacity: 0, duration: 1.1, stagger: .12 }, .6)
+    .from('.facts span', { y: 14, opacity: 0, duration: .7, stagger: .05 }, .9)
+    .from('.dot-f', { scale: 0, duration: 1.4, stagger: .1, ease: 'elastic.out(1,.5)' }, .5);
+
+  // bolinhas seguem o mouse, cada uma numa profundidade
+  var dots = [].slice.call(document.querySelectorAll('.dot-f'));
+  var movers = dots.map(function(d){ return { x: gsap.quickTo(d, 'x', { duration: 1.2, ease: 'power3' }), y: gsap.quickTo(d, 'y', { duration: 1.2, ease: 'power3' }) }; });
+  window.addEventListener('pointermove', function(e){
+    var nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
+    movers.forEach(function(m, k){ var f = 30 + k * 22; m.x(nx * f); m.y(ny * f); });
+  });
+  gsap.to('.dots', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.intro', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.intro h1', { yPercent: -25, ease: 'none', scrollTrigger: { trigger: '.intro', start: 'top top', end: 'bottom top', scrub: true } });
+
+  // faixa do vídeo abre de cartão para tela cheia
+  var band = document.querySelector('.band');
+  gsap.fromTo(band, { clipPath: 'inset(8% 14% 8% 14% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
+    scrollTrigger: { trigger: band, start: 'top 95%', end: 'top 25%', scrub: true } });
+  gsap.fromTo('.band video', { scale: 1.25 }, { scale: 1, ease: 'none',
+    scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  // telas: abrem com recorte (alternando o lado) e têm parallax
+  var mobile = innerWidth < 761;
+  slides.forEach(function(f, k){
+    var inner = f.querySelector('.sl-in');
+    var side = k % 3;
+    var from = mobile ? 'inset(6% 4% 6% 4% round 16px)'
+      : side === 0 ? 'inset(10% 10% 10% 10% round 28px)'
+      : side === 1 ? 'inset(0% 0% 0% 100% round 0px)'
+      : 'inset(100% 0% 0% 0% round 0px)';
+    gsap.fromTo(f, { clipPath: from }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'power2.out',
+      scrollTrigger: { trigger: f, start: 'top 98%', end: 'top 35%', scrub: .6 } });
+    gsap.fromTo(inner, { yPercent: -7, scale: 1.16 }, { yPercent: 7, scale: 1.1, ease: 'none',
+      scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  // bolinhas da tela 3 entram pulando
+  gsap.from('.sl-grid .fd', { scale: 0, y: 60, duration: 1.2, stagger: .09, ease: 'back.out(2.2)',
+    scrollTrigger: { trigger: '.sl-grid', start: 'top 55%' } });
+
+  // faixas de texto: andam sozinhas e aceleram com a rolagem
+  var tracks = [].slice.call(document.querySelectorAll('.mq-track')).map(function(t){
+    var dir = +(t.getAttribute('data-dir') || 1);
+    var tw = gsap.fromTo(t, { xPercent: dir > 0 ? 0 : -25 }, { xPercent: dir > 0 ? -25 : 0, duration: 16, ease: 'none', repeat: -1 });
+    return tw;
+  });
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function(self){
+    var v = Math.min(Math.abs(self.getVelocity()) / 300, 6);
+    tracks.forEach(function(tw){ gsap.to(tw, { timeScale: 1 + v, duration: .3, overwrite: true }); gsap.to(tw, { timeScale: 1, duration: 1.2, delay: .3 }); });
+    gsap.set('.prog', { scaleX: self.progress });
+  } });
+  gsap.utils.toArray('.mq').forEach(function(m){
+    gsap.from(m, { rotate: m.classList.contains('mq-pink') ? -3 : 3, scaleX: 1.08, ease: 'none',
+      scrollTrigger: { trigger: m, start: 'top bottom', end: 'bottom 40%', scrub: true } });
+  });
+
+  // contador de telas
+  var cn = document.querySelector('.cn'), count = document.querySelector('.count');
+  slides.forEach(function(f, k){
+    ScrollTrigger.create({ trigger: f, start: 'top 55%', end: 'bottom 55%',
+      onToggle: function(s){ if (s.isActive) cn.textContent = (k < 9 ? '0' : '') + (k + 1); } });
+  });
+  ScrollTrigger.create({ trigger: '.slides', start: 'top 60%', end: 'bottom 40%', onToggle: function(s){ count.classList.toggle('on', s.isActive); } });
+
+  // fecho
+  gsap.from('.outro h2', { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.outro', start: 'top 75%' } });
+  gsap.from('.outro-row > *', { y: 30, opacity: 0, duration: 1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.outro-row', start: 'top 90%' } });
+
+  window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
 })();
 </script>
 </body>
