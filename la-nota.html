@@ -66,8 +66,9 @@ a{color:inherit}
 /* Imagens que saem da folha e ocupam a tela inteira */
 .fs{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:220svh}
 .fs-pin{position:sticky;top:0;height:100svh;overflow:hidden}
-.fs-img{position:absolute;inset:0;margin:0;will-change:clip-path}
-.fs-img img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.fs-img{position:absolute;left:50%;top:6px;width:min(960px,calc(100vw - 32px));aspect-ratio:16/9;margin:0;transform:translateX(-50%);transform-origin:50% 50%;overflow:hidden;background:#eee}
+.fs-img img{width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.fs-img{width:100vw}}
 
 /* Carrossel de logos */
 .sl-carr{background:var(--ln-cream-2)}
@@ -241,17 +242,17 @@ a{color:inherit}
   });
 
   /* tela cheia: a imagem começa do tamanho da folha e abre até ocupar a tela toda */
-  function box(){
-    var W = innerWidth, H = innerHeight, w = Math.min(960, W - (mobile ? 0 : 32)), h = w * 9 / 16;
-    var t = Math.max(0, Math.min((H - h) / 2, 6)); return { t: t, b: Math.max(0, H - t - h), l: Math.max(0, (W - w) / 2) };
+  function geo(){
+    var W = innerWidth, H = innerHeight, w = Math.min(960, W - (W < 761 ? 0 : 32)), h = w * 9 / 16;
+    var t = H > h + 12 ? 6 : (H - h) / 2;
+    return { t: t, s: Math.max(W / w, H / h) * 1.02, dy: H / 2 - (t + h / 2) };
   }
   gsap.utils.toArray('.fs').forEach(function(f){
-    var fig = f.querySelector('.fs-img'), img = fig.querySelector('img');
-    var tl = gsap.timeline({ scrollTrigger: { trigger: f, start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true } });
-    tl.fromTo(fig, { clipPath: function(){ var b = box(); return 'inset(' + b.t + 'px ' + b.l + 'px ' + b.b + 'px ' + b.l + 'px round 0px)'; } },
-                   { clipPath: 'inset(0px 0px 0px 0px round 0px)', ease: 'power2.inOut', duration: .55 })
-      .fromTo(img, { scale: 1.12 }, { scale: 1, ease: 'none', duration: 1 }, 0)
-      .to({}, { duration: .45 });
+    var fig = f.querySelector('.fs-img');
+    var tl = gsap.timeline({ scrollTrigger: { trigger: f, start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true,
+      onRefreshInit: function(){ gsap.set(fig, { top: geo().t }); } } });
+    tl.fromTo(fig, { xPercent: -50, scale: 1, y: 0 }, { xPercent: -50, scale: function(){ return geo().s; }, y: function(){ return geo().dy; }, ease: 'power2.inOut', duration: .6 })
+      .to({}, { duration: .4 });
   });
 
   /* carrossel de logos */
